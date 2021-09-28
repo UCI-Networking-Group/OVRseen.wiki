@@ -1,0 +1,1 @@
+General steps for collecting network traffic from VR apps. We use [Frida](https://frida.re/) to bypass TLS certificate validation on Quest 2 and [AntMonitor](https://github.com/UCI-Networking-Group/AntMonitor) to capture network traffic in the form of PCAP files.
