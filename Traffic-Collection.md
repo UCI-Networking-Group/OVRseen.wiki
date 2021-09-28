@@ -41,8 +41,7 @@ OVRseen/network_traffic_analysis/traffic_collection/apk_processing $ ./getlibs.s
 OVRseen/network_traffic_analysis/traffic_collection/apk_processing $ keytool -genkey -v -keystore appmon.keystore -alias mykeyaliasname -keyalg RSA -keysize 2048 -validity 10000
 ```
 
-3) Download the `libunity` zipped file from [here](https://drive.google.com/file/d/1sQYhb4FlFKMz_LVg4_sZfxmw0N1JQXGX/view?usp=sharing), put it in the `OVRseen/network_traffic_analysis/traffic_collection/cert_validation_bypass` folder and unzip it (into the folder `unity_so_files`). 
-**NOTE:** Please check if you have enough free space on your disk because the size of the folder is going to be around 19GB unzipped.
+3) Download the `libunity` zipped file from [here](https://drive.google.com/file/d/1sQYhb4FlFKMz_LVg4_sZfxmw0N1JQXGX/view?usp=sharing), put it in the `OVRseen/network_traffic_analysis/traffic_collection/cert_validation_bypass` folder and unzip it (into the folder `unity_so_files`). Please ensure that you have enough free space on your disk because the size of the folder is going to be around 19GB unzipped.
 
 ## Wireless Testing
 We can use the USB-C cable to do the testing. However, if we want to perform a wireless testing, we need to perform the following steps first.
