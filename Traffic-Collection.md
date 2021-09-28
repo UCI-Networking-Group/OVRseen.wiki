@@ -29,11 +29,13 @@ Using the generated CSV files, we can update our list of top apps that were deri
 We use [Frida](https://frida.re/) to bypass TLS certificate validation on Quest 2 and [AntMonitor](https://github.com/UCI-Networking-Group/AntMonitor) to capture network traffic in the form of PCAP files.
 
 ## Setup
-1) Please download [AntMonitor source code from here](https://github.com/UCI-Networking-Group/AntMonitor) (please select the release for `Android 10`) and compile it as per the provided instructions. Then, please install the APK file on the Quest 2 device using `adb install <AntMonitor-apk-name>.apk`. Then, please configure it to use its certificate (you could be asked to use a PIN code), activate the `TLS Interception` option, and finally turn off the `Data Collection` switch (can be found when clicking on **the three-horizontal bar sign** on the upper left-hand corner of the app. Let it run but not collect traffic yet.
+1) Please download [AntMonitor source code from here](https://github.com/UCI-Networking-Group/AntMonitor) (select the release for `Android 10`) and compile it as per the provided instructions. Please install the APK file on the Quest 2 device using `adb install <AntMonitor-apk-name>.apk`. We then need to activate the traffic collection switch (can be found when clicking on **the three-horizontal bar sign** on the upper left-hand corner of the app) for the first time: we will be prompted to install AntMonitor's certificate. After accepting the certificate, we can deactivate the traffic collection switch and delete any saved PCAP files on the device's memory (i.e., in `/sdcard/anteater`).
+```
+$ adb shell "rm -rf /sdcard/anteater/*"
+```
 
 2) Set up `Frida` libraries, and set up the local keystore that will be used to sign the repackaged app. Please use `password` as the password for the keystore and input arbitrary user information when prompted.
 ```
-$ git clone https://github.uci.edu/NetworkingGroup/vr-project.git
 $ cd OVRseen/network_traffic_analysis/traffic_collection/apk_processing
 OVRseen/network_traffic_analysis/traffic_collection/apk_processing $ ./getlibs.sh
 OVRseen/network_traffic_analysis/traffic_collection/apk_processing $ keytool -genkey -v -keystore appmon.keystore -alias mykeyaliasname -keyalg RSA -keysize 2048 -validity 10000
