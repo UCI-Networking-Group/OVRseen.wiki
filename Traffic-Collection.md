@@ -16,6 +16,7 @@ OVRseen/supplementary_code/store_extraction $ python3 extract_sidequest.py --lin
 OVRseen/supplementary_code/store_extraction $ python3 extract_oculus.py -url_file oculus_links.json /usr/bin/chromedriver oculus_apps # This saves each webpage as a JSON file in oculus_apps folder.
 OVRseen/supplementary_code/store_extraction $ python3 extract_sidequest.py -url_file sidequest_links.json /usr/bin/chromedriver sidequest_apps # This saves each webpage as a JSON file in sidequest_apps folder.
 ```
+In the case that the script generates errors and stops the crawling, we can try to restart it (or change the input JSON file to start from the problematic link) or change the value for the `time.sleep()` functions (sometimes the webpage is not as responsive). For SideQuest, there might be some changes needed since the website structure often changes.
 
 3) Finally, we combine all the JSON files for an app store into a CSV file. At the end, we will have two CSV files, one for each app store.
 ```
