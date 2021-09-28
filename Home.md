@@ -14,3 +14,5 @@ traffic and privacy policy text; and **(5)** we extract collection statements _(
 network-to-policy consistency analysis.
 * [Purpose extraction:](https://github.com/UCI-Networking-Group/OVRseen/wiki/Purpose-Extraction) **(7)** we translate the sentence containing the collection statement into a text
 segment that Polisis can use to extract the data collection purpose.
+
+The individual Wiki page explains how to run each part of OVRseen in detail. Please also visit the page [A Glance at OVRseen](https://github.com/UCI-Networking-Group/OVRseen/wiki/A-Glance-at-OVRseen) to quickly run and see OVRseen in action.
