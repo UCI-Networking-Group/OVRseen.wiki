@@ -23,6 +23,7 @@ In the case that the script generates errors and stops the crawling, we can try 
 OVRseen/supplementary_code/store_extraction $ python3 third_party_converter.py --variable_headers oculus_apps/ oculus_apps.csv
 OVRseen/supplementary_code/store_extraction $ python3 third_party_converter.py --variable_headers sidequest_apps/ sidequest_apps.csv
 ```
+Using the generated CSV files, we can update our list of top apps that were derived from similar lists generated using the crawler script (i.e., `OVRseen/supplementary_materials/list_of_top_apps`).
 
 # Network Traffic
 We use [Frida](https://frida.re/) to bypass TLS certificate validation on Quest 2 and [AntMonitor](https://github.com/UCI-Networking-Group/AntMonitor) to capture network traffic in the form of PCAP files.
