@@ -92,7 +92,7 @@ This script will also generate a CSV called `apps-under-test.csv` (if there has 
 OVRseen/network_traffic_analysis/traffic_collection/cert_validation_bypass $ ./bypass_all_ssl_pinnings.sh -l unity_so_files -a ../apk_processing/APKs/
 ```
 
-**14)** Play around with the app in around 6-7 minutes (you can set a timer on your phone) as `AntMonitor` is collecting network traffic. Methodically, one can test the different menu options: 1) settings, and 2) gameplay (please attempt to try 2-3 different gameplays when possible). We want to go for breadth over depth since it's just at most 7 minutes.
+**14)** Play around with the app (in our experiments we did this for around 7 minutes per app) as AntMonitor is collecting network traffic. Methodically, one can test the different menu options: 1) settings, and 2) gameplay (please attempt to try 2-3 different gameplays when possible). We want to go for breadth over depth since it's just at most 7 minutes.
 
 **15)** Stop the app. Press the Oculus button (the one with the Oculus logo) on your controller and click on `Quit`.
 
