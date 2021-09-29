@@ -77,7 +77,7 @@ OVRseen/network_traffic_analysis/traffic_collection/apk_processing $ python3 apk
 After downloading the APKs, this script will also generate a CSV file that contains the list of downloaded APKs (i.e., named `app-list-<date-time>.csv`); it maps app names to their respective package names.
 
 ## App Experiment
-**10)** Take an app to test from the list of downloaded APKs in **step 7)**. Run the script `frida_automate` to repackage and reinstall the app's APK. For example, the following command is going to run the script for `com.beatgames.beatsaber.demo.apk`.
+**10)** Take an app to test from the list of downloaded APKs in **step 7)**. Run the script `frida_automate` to repackage and reinstall the app's APK. For example, the following command is going to run the script for Beat Saber - Demo app. We provide the [sample APK for this app (i.e., `com.beatgames.beatsaber.demo.apk`) here](https://drive.google.com/file/d/1tH7wrLn6XmIdztvcO5SZS1TyWY6jrZUl/view?usp=sharing).
 ```
 OVRseen/network_traffic_analysis/traffic_collection/apk_processing $ ./frida_automate.sh APKs/obb/ password APKs/com.beatgames.beatsaber.demo.apk
 ```
