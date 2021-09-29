@@ -113,4 +113,8 @@ OVRseen/network_traffic_analysis/traffic_collection/cert_validation_bypass $ ./g
 - ChromeDriver 94.0.4606.41 (with Google Chrome 94)
 - zipalign
 
-For network traffic collection, we use the AntMonitor version for Android 10. Please also see `python3_venv.sh` for Python packages needed.
+For network traffic collection, we use the AntMonitor version for Android 10. Please also see `python3_venv.sh` for Python script dependencies and run the following command to activate a virtual environment (with the right dependencies) before executing any of OVRseen's Python scripts.
+```
+OVRseen/virtualenv $ source python3_venv.sh
+```
+We can invoke the `deactivate` command to deactivate the virtual environment.
