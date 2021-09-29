@@ -7,10 +7,12 @@ The entire workflow of OVRseen's network traffic part requires a real Oculus Que
 When a Quest 2 device is not available, [**step 10) of the App Experiment**](https://github.com/UCI-Networking-Group/OVRseen/wiki/Traffic-Collection#app-experiment) part of the [complete traffic collection workflow](https://github.com/UCI-Networking-Group/OVRseen/wiki/Traffic-Collection) can still be run using the [sample APK for the Beat Saber - Demo app](https://drive.google.com/file/d/1tH7wrLn6XmIdztvcO5SZS1TyWY6jrZUl/view?usp=sharing).
 
 ### Post-processing
-Running the [entire post-processing workflow](https://github.com/UCI-Networking-Group/OVRseen/wiki/Post-processing) on our entire network traffic dataset (collected from 140 VR apps) can take, at least, a few hours. Alternatively, one can download the dataset partially and run OVRseen's post-processing on the partial dataset.
+For post-processing, one can run OVRseen on a newly collected network traffic or on our network traffic dataset. Running the [entire post-processing workflow](https://github.com/UCI-Networking-Group/OVRseen/wiki/Post-processing) on our entire network traffic dataset (collected from 140 VR apps) can take, at least, a few hours. Alternatively, one can download the dataset partially and run OVRseen's post-processing workflow on the partial dataset.
 
 ## Privacy Policy
 
 ### Network-to-Policy Consistency
+Using the output from [OVRseen's post-processing](https://github.com/UCI-Networking-Group/OVRseen/wiki/A-Glance-at-OVRseen/_edit#post-processing), one can run the [entire workflow of OVRseen's network-to-policy consistency analysis](https://github.com/UCI-Networking-Group/OVRseen/wiki/Network-to-Policy-Consistency).
 
 ### Purpose Extraction
+Using the output from [OVRseen's network-to-policy consistency analysis](https://github.com/UCI-Networking-Group/OVRseen/wiki/A-Glance-at-OVRseen/_edit#network-to-policy-consistency), one can run the [entire workflow of OVRseen's purpose extraction](https://github.com/UCI-Networking-Group/OVRseen/wiki/Purpose-Extraction), except for the [scripts that send privacy policies to Polisis website](). One needs a **special token** to access the APIs on Polisis website ([www.pribot.org](www.pribot.org)) that can be acquired by contacting the authors. For a quick run of OVRseen, this part can be skipped since we also provide the output from Polisis website that we obtained during our experiments.
