@@ -83,27 +83,27 @@ OVRseen/network_traffic_analysis/traffic_collection/apk_processing $ ./frida_aut
 ```
 This script will also generate a CSV called `apps-under-test.csv` (if there has not been one), and insert the package name that is under test along with information whether it was built using Unity, Unreal, or other architectures.
 
-**11)** Please **disconnect your USB** now for testing of the app. Turn on traffic collection switch on the running `AntMonitor`.  
+**11)** Please **disconnect your USB** now for testing of the app. Turn on traffic collection switch on the running AntMonitor.  
 
 **12)** Run the app that is going to be tested; the screen will go dark and sometimes there are pop-up windows asking for permissions (please make sure that we select all options that make the app launch).
 
-**13)** When the screen is dark and nothing else is happening, run `Frida` client to bypass SSL pinnings by running the script `bypass_all_ssl_pinnings.sh`. The following command also saves the printed output into `cert_ver_bypass.log` for future debugging when needed.
+**13)** When the screen is dark and nothing else is happening, run `Frida` client to bypass SSL pinnings by running the script `bypass_all_ssl_pinnings.sh`.
 ```
 OVRseen/network_traffic_analysis/traffic_collection/cert_validation_bypass $ ./bypass_all_ssl_pinnings.sh -l unity_so_files -a ../apk_processing/APKs/
 ```
 
-**14)** Play around with the app (in our experiments we did this for around 7 minutes per app) as AntMonitor is collecting network traffic. Methodically, one can test the different menu options: 1) settings, and 2) gameplay (please attempt to try 2-3 different gameplays when possible). We want to go for breadth over depth since it's just at most 7 minutes.
+**14)** Play around with the app (in our experiments we conducted this for around 7 minutes per app) as AntMonitor is collecting network traffic. Methodically, one can test the different menu options: (1) settings, and (2) gameplay (please attempt to try 2-3 different gameplays when possible).
 
 **15)** Stop the app. Press the Oculus button (the one with the Oculus logo) on your controller and click on `Quit`.
 
-**16)** Turn off traffic collection on `AntWall` by clicking on the switch.
+**16)** Turn off traffic collection on AntMonitor by clicking on the switch.
 
-**17)** Please **reconnect your USB**. Run the PCAP downloading script `get_pcaps.sh`. (This also uninstalls the apk automatically for you)
+**17)** Please **reconnect your USB**. Run the PCAP downloading script `get_pcaps.sh`. This script also uninstalls the APK automatically for you.
 ```
 OVRseen/network_traffic_analysis/traffic_collection/cert_validation_bypass $ ./get_pcaps.sh -d pcaps
 ```
 
-**18)** Repeat from **step 10)** for the next app's APK, or **step 7)** if we need to download another set of APKs (the Oculus device's memory might not be enough to hold 100 apps, but this hasn't been tried).
+**18)** Repeat from **step 10)** for the next app's APK, or **step 7)** if we need to download another set of APKs (the Oculus device's memory might not be enough to hold 100 apps, but this has not been tried).
 
 ## Known Dependencies
 - aapt v0.2-27.0.1
