@@ -2,7 +2,7 @@
 
 ![](https://user-images.githubusercontent.com/15645481/135160142-bbfc2fcc-9341-43c8-a98d-0869bf3ee191.png)
 
-The above figure is the overview of OVRseen. It describes the parts of OVRseen as the following.
+The above figure is the overview of OVRseen (taken from **Figure 1** in our paper). It describes the parts of OVRseen as the following (please consult our paper for more information on each part).
 
 ## Network Traffic
 * [**Traffic collection:**](https://github.com/UCI-Networking-Group/OVRseen/wiki/Traffic-Collection) **(1)** we obtain raw data in PCAPNG and JSON.
