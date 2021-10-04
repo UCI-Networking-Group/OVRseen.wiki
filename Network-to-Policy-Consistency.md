@@ -1,5 +1,13 @@
 This page explains the general steps for checking network-to-policy consistency in OVRseen.
 
+## Dependencies
+
+```
+$ apt-get install python3-dev build-essential fonts-dejavu
+$ source /path/to/python_env/bin/activate
+$ pip install 'spacy==2.0.18' 'msgpack==0.5.6' beautifulsoup4 pdfminer.six lxml html2text langdetect roman networkx tldextract pyyaml pandas matplotlib seaborn
+```
+
 ## Populating the working directory
 
 **1)** Create a directory named `ext/` (you may use another path as well). This is the working directory for network-to-policy consistency check and purpose extraction. We will copy input files, run scripts and obtain output files here.
