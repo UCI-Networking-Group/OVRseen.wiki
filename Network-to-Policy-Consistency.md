@@ -37,7 +37,7 @@ OVRseen/privacy_policy/network-to-policy_consistency $ cp ontology/*.{gml,yml} e
 
 **4)** Please download app privacy policies by running the command below and run `process_zipped_policies.py` to generate HTML files of privacy policies into `html_policies` folder under the working directory:
 ```
-OVRseen/privacy_policy/network-to-policy_consistency $ gdown https://drive.google.com/uc?id=1Hab6_dO_tc3QDT-Y-brPGwIe-rG_yTzM
+OVRseen/privacy_policy/network-to-policy_consistency $ gdown https://drive.google.com/uc?id=15jWUfY6VeXIZk-wBJQkXrtjTpDyEvI0y
 OVRseen/privacy_policy/network-to-policy_consistency $ python3 process_zipped_policies.py path/to/PrivacyPolicies/ ext/html_policies
 ```
 
