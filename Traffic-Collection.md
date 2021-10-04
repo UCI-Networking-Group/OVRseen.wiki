@@ -5,6 +5,7 @@ This page explains the general steps for collecting network traffic from VR apps
 - aapt 2:19
 - apksigner
 - apktool v2.6.0
+- gdown 4.0.1
 - ChromeDriver 94.0.4606.41 (with Google Chrome 94)
 - zipalign
 
@@ -55,7 +56,7 @@ OVRseen/network_traffic_analysis/traffic_collection/apk_processing $ ./getlibs.s
 OVRseen/network_traffic_analysis/traffic_collection/apk_processing $ keytool -genkey -v -keystore appmon.keystore -alias mykeyaliasname -keyalg RSA -keysize 2048 -validity 10000
 ```
 
-**3)** Download the `libunity` zipped file and put it in the `OVRseen/network_traffic_analysis/traffic_collection/cert_validation_bypass` folder and unzip it (into the folder `unity_so_files`). Please ensure that we have enough free space on disk because the size of the folder is going to be around 19GB unzipped. We also need to have [`gdown` installed](https://github.com/wkentaro/gdown) (available in the provided VM).
+**3)** Download the `libunity` zipped file and put it in the `OVRseen/network_traffic_analysis/traffic_collection/cert_validation_bypass` folder and unzip it (into the folder `unity_so_files`). Please ensure that we have enough free space on disk because the size of the folder is going to be around 19GB unzipped.
 ```
 OVRseen/network_traffic_analysis/traffic_collection/cert_validation_bypass $ gdown https://drive.google.com/uc?id=1sQYhb4FlFKMz_LVg4_sZfxmw0N1JQXGX
 ```
