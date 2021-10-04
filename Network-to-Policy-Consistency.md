@@ -101,3 +101,13 @@ OVRseen/privacy_policy/network-to-policy_consistency $ python3 DisclosureClassif
 ```
 
 The output is in `ext2/policheck_results.csv`.
+
+## Making Plots
+
+**12)** To generate plots in the paper, run `make_plots.py` with two working directories.
+
+```
+OVRseen/privacy_policy/network-to-policy_consistency $ python3 make_plots.py ext/ ext2/
+```
+
+Plots are saved as PDF files inside `ext/plots/` folder.
