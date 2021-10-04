@@ -9,7 +9,7 @@ The following dependencies have been installed in the provided VM.
 ```
 $ apt-get install python3-dev build-essential fonts-dejavu
 ```
-Please also see `python3_venv.sh` for Python script dependencies and run the following command to activate a virtual environment (with the right dependencies) before executing any of OVRseen's Python scripts.
+Please also run the following command to activate a Python virtual environment (with the right dependencies) before using OVRseen.
 ```
 OVRseen/virtualenv $ source python3_venv.sh
 ```
