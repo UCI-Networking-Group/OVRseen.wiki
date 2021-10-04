@@ -1,7 +1,11 @@
 This page explains the general steps for checking network-to-policy consistency in OVRseen.
 
 # Dependencies
-- Ubuntu packages: `python3-dev`, `build-essential`, and `fonts-dejavu`.
+The following dependencies have been installed in the provided VM.
+- build-essential
+- fonts-dejavu
+- gdown 4.0.1
+- python3-dev
 ```
 $ apt-get install python3-dev build-essential fonts-dejavu
 ```
