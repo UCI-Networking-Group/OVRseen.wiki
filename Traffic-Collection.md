@@ -1,6 +1,6 @@
 This page explains the general steps for collecting network traffic from VR apps.
 
-## Dependencies
+# Dependencies
 - aapt v0.2-27.0.1
 - aapt 2:19
 - apksigner
