@@ -10,7 +10,8 @@ The following dependencies have been installed in the provided VM.
 - ChromeDriver 94.0.4606.41 (with Google Chrome 94)
 - zipalign
 
-For network traffic collection, we use the AntMonitor version for Android 10. Please also see `python3_venv.sh` for Python script dependencies and run the following command to activate a virtual environment (with the right dependencies) before executing any of OVRseen's Python scripts.
+For network traffic collection, we use the AntMonitor version for Android 10. 
+Please also run the following command to activate a Python virtual environment (with the right dependencies) before using OVRseen.
 ```
 OVRseen/virtualenv $ source python3_venv.sh
 ```
