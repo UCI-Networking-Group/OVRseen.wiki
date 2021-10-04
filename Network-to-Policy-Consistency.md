@@ -50,7 +50,7 @@ ext
 
 **6)** Run PoliCheck's HTML preprocessor to generate plain text version of privacy policies.
 ```
-OVRseen/privacy_policy/network-to-policy_consistency $ python Preprocessor.py -i ext/html_policies -o ext/plaintext_policies
+OVRseen/privacy_policy/network-to-policy_consistency $ python3 Preprocessor.py -i ext/html_policies -o ext/plaintext_policies
 ```
 
 **7)** Generate an empty privacy policy for each app without privacy policies, so PoliCheck will count flows of these apps as omitted disclosures:
@@ -60,12 +60,12 @@ OVRseen/privacy_policy/network-to-policy_consistency $ gawk -F, 'NR > 1 { print 
 
 **8)** Run PoliCheck's NLP pattern extraction code. This step can take tens of minutes.
 ```
-OVRseen/privacy_policy/network-to-policy_consistency $ python PatternExtractionNotebook.py ext/
+OVRseen/privacy_policy/network-to-policy_consistency $ python3 PatternExtractionNotebook.py ext/
 ```
 
 **9)** Run our first-party name extractor to resolve non-pronoun first-party entity names.
 ```
-OVRseen/privacy_policy/network-to-policy_consistency $ python CollectFirstPartyNames.py ext/
+OVRseen/privacy_policy/network-to-policy_consistency $ python3 CollectFirstPartyNames.py ext/
 ```
 
 We copy the directory here for generating results in the next section.
@@ -75,14 +75,14 @@ OVRseen/privacy_policy/network-to-policy_consistency $ cp -r ext/ ext2/
 
 **10)** Run the code to detect references to third-party privacy policies so our modified PoliCheck will include them as a part of the app's privacy policy.
 ```
-OVRseen/privacy_policy/network-to-policy_consistency $ python detect_third_party_policies.py ext/
+OVRseen/privacy_policy/network-to-policy_consistency $ python3 detect_third_party_policies.py ext/
 ```
 
 **11)** Run the consistency analysis code of PoliCheck:
 ```
-OVRseen/privacy_policy/network-to-policy_consistency $ python ConsistencyAnalysis.py ext/
-OVRseen/privacy_policy/network-to-policy_consistency $ python RemoveSameSentenceContradictions.py ext/
-OVRseen/privacy_policy/network-to-policy_consistency $ python DisclosureClassification.py ext/
+OVRseen/privacy_policy/network-to-policy_consistency $ python3 ConsistencyAnalysis.py ext/
+OVRseen/privacy_policy/network-to-policy_consistency $ python3 RemoveSameSentenceContradictions.py ext/
+OVRseen/privacy_policy/network-to-policy_consistency $ python3 DisclosureClassification.py ext/
 ```
 
 After this step, we will get the output file `ext/policheck_results.csv`.
@@ -95,9 +95,9 @@ When generating `policheck_flows.csv` in Step **5)**, the script has already inc
 
 **11b)** Run the consistency analysis code of PoliCheck:
 ```
-OVRseen/privacy_policy/network-to-policy_consistency $ python ConsistencyAnalysis.py ext2/
-OVRseen/privacy_policy/network-to-policy_consistency $ python RemoveSameSentenceContradictions.py ext2/
-OVRseen/privacy_policy/network-to-policy_consistency $ python DisclosureClassification.py ext2/
+OVRseen/privacy_policy/network-to-policy_consistency $ python3 ConsistencyAnalysis.py ext2/
+OVRseen/privacy_policy/network-to-policy_consistency $ python3 RemoveSameSentenceContradictions.py ext2/
+OVRseen/privacy_policy/network-to-policy_consistency $ python3 DisclosureClassification.py ext2/
 ```
 
 The output is in `ext2/policheck_results.csv`.
