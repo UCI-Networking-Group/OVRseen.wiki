@@ -38,7 +38,8 @@ OVRseen/privacy_policy/network-to-policy_consistency $ cp ontology/*.{gml,yml} e
 **4)** Please download app privacy policies by running the command below and run `process_zipped_policies.py` to generate HTML files of privacy policies into `html_policies` folder under the working directory:
 ```
 OVRseen/privacy_policy/network-to-policy_consistency $ gdown https://drive.google.com/uc?id=15jWUfY6VeXIZk-wBJQkXrtjTpDyEvI0y
-OVRseen/privacy_policy/network-to-policy_consistency $ python3 process_zipped_policies.py path/to/PrivacyPolicies/ ext/html_policies
+OVRseen/privacy_policy/network-to-policy_consistency $ unzip privacy_policies.zip
+OVRseen/privacy_policy/network-to-policy_consistency $ python3 process_zipped_policies.py privacy_policies ext/html_policies
 ```
 
 **5)** Generate `policheck_flows.csv`, the input CSV file that contains network flow tuples of all apps, from **PLACEHOLDER** file obtained from the [**Post-processing**](https://github.com/UCI-Networking-Group/OVRseen/wiki/Post-processing) step.
