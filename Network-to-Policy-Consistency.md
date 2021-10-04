@@ -1,6 +1,6 @@
 This page explains the general steps for checking network-to-policy consistency in OVRseen.
 
-## Dependencies
+# Dependencies
 - Ubuntu packages: `python3-dev`, `build-essential`, and `fonts-dejavu`.
 ```
 $ apt-get install python3-dev build-essential fonts-dejavu
@@ -11,7 +11,7 @@ OVRseen/virtualenv $ source python3_venv.sh
 ```
 We can invoke the `deactivate` command to deactivate the virtual environment.
 
-## Populating the working directory
+# Populating the working directory
 
 **1)** Create a directory named `ext/` (you may use another path as well). This is the working directory for network-to-policy consistency check and purpose extraction. We will copy input files, run scripts and obtain output files here.
 ```
@@ -57,7 +57,7 @@ ext
     └── ...
 ```
 
-## Analyzing Network-to-Policy Consistency
+# Analyzing Network-to-Policy Consistency
 
 **6)** Run PoliCheck's HTML preprocessor to generate plain text version of privacy policies.
 ```
@@ -98,7 +98,7 @@ OVRseen/privacy_policy/network-to-policy_consistency $ python3 DisclosureClassif
 
 After this step, we will get the output file `ext/policheck_results.csv`.
 
-## Analyzing Network-to-Policy Consistency (including Oculus and Unity privacy policies by default)
+# Analyzing Network-to-Policy Consistency (including Oculus and Unity privacy policies by default)
 
 To obtain results in the part _Referencing Oculus and Unity privacy policies_ in Section 4.1.3, we continue from Step **9)** above. We have copied the working directory at this step to `ext2/` for generating new results.
 
@@ -113,7 +113,7 @@ OVRseen/privacy_policy/network-to-policy_consistency $ python3 DisclosureClassif
 
 The output is in `ext2/policheck_results.csv`.
 
-## Making Plots
+# Making Plots
 
 **12)** To generate plots in the paper, run `make_plots.py` with two working directories.
 
