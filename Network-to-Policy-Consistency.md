@@ -1,5 +1,16 @@
 This page explains the general steps for checking network-to-policy consistency in OVRseen.
 
+## Dependencies
+- Ubuntu packages: `python3-dev`, `build-essential`, and `fonts-dejavu`.
+```
+$ apt-get install python3-dev build-essential fonts-dejavu
+```
+Please also see `python3_venv.sh` for Python script dependencies and run the following command to activate a virtual environment (with the right dependencies) before executing any of OVRseen's Python scripts.
+```
+OVRseen/virtualenv $ source python3_venv.sh
+```
+We can invoke the `deactivate` command to deactivate the virtual environment.
+
 ## Populating the working directory
 
 **1)** Create a directory named `ext/` (you may use another path as well). This is the working directory for network-to-policy consistency check and purpose extraction. We will copy input files, run scripts and obtain output files here.
@@ -111,14 +122,3 @@ OVRseen/privacy_policy/network-to-policy_consistency $ python3 make_plots.py ext
 ```
 
 Plots are saved as PDF files inside `ext/plots/` folder.
-
-## Dependencies
-- Ubuntu packages: `python3-dev`, `build-essential`, and `fonts-dejavu`.
-```
-$ apt-get install python3-dev build-essential fonts-dejavu
-```
-Please also see `python3_venv.sh` for Python script dependencies and run the following command to activate a virtual environment (with the right dependencies) before executing any of OVRseen's Python scripts.
-```
-OVRseen/virtualenv $ source python3_venv.sh
-```
-We can invoke the `deactivate` command to deactivate the virtual environment.
