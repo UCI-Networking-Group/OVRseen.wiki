@@ -1,4 +1,18 @@
-This page explains the general steps for collecting network traffic from VR apps. 
+This page explains the general steps for collecting network traffic from VR apps.
+
+## Dependencies
+- aapt v0.2-27.0.1
+- aapt 2:19
+- apksigner
+- apktool v2.6.0
+- ChromeDriver 94.0.4606.41 (with Google Chrome 94)
+- zipalign
+
+For network traffic collection, we use the AntMonitor version for Android 10. Please also see `python3_venv.sh` for Python script dependencies and run the following command to activate a virtual environment (with the right dependencies) before executing any of OVRseen's Python scripts.
+```
+OVRseen/virtualenv $ source python3_venv.sh
+```
+We can invoke the `deactivate` command to deactivate the virtual environment.
 
 # App Corpus
 We use [Selenium](https://selenium-python.readthedocs.io/getting-started.html) and [ChromeDriver](https://sites.google.com/a/chromium.org/chromedriver/downloads) to crawl the official Oculus and SideQuest app stores. The crawler script will give us the most up-to-date list of all apps in both app stores in the form of CSV files.
@@ -104,17 +118,3 @@ OVRseen/network_traffic_analysis/traffic_collection/cert_validation_bypass $ ./g
 ```
 
 **18)** Repeat from **step 10)** for the next app's APK, or **step 7)** if we need to download another set of APKs (the Oculus device's memory might not be enough to hold 100 apps, but this has not been tried).
-
-## Known Dependencies
-- aapt v0.2-27.0.1
-- aapt 2:19
-- apksigner
-- apktool v2.6.0
-- ChromeDriver 94.0.4606.41 (with Google Chrome 94)
-- zipalign
-
-For network traffic collection, we use the AntMonitor version for Android 10. Please also see `python3_venv.sh` for Python script dependencies and run the following command to activate a virtual environment (with the right dependencies) before executing any of OVRseen's Python scripts.
-```
-OVRseen/virtualenv $ source python3_venv.sh
-```
-We can invoke the `deactivate` command to deactivate the virtual environment.
