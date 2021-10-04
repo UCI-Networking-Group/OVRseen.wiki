@@ -16,7 +16,7 @@ OVRseen/privacy_policy/network-to-policy_consistency $ tar xvf /path/to/NlpFinal
 **3)** Copy the ontologies, synonym lists and the domain-to-entity mapping list to `data/` folder under the working directory:
 ```
 OVRseen/privacy_policy/network-to-policy_consistency $ mkdir -p ext/data
-OVRseen/privacy_policy/network-to-policy_consistency $ cp -r ontology/*.{gml,yml} ext/data/
+OVRseen/privacy_policy/network-to-policy_consistency $ cp ontology/*.{gml,yml} ext/data/
 ```
 
 **4)** Download app privacy policies from **PLACEHOLDER**. Run `process_zipped_policies.py` to generate HTML files of privacy policies into `html_policies` folder under the working directory:
