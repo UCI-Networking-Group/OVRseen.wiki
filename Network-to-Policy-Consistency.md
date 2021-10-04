@@ -13,15 +13,15 @@ We can invoke the `deactivate` command to deactivate the virtual environment.
 
 # Setup
 
-**1)** Create a directory named `ext/` (you may use another path as well). This is the working directory for network-to-policy consistency check and purpose extraction. We will copy input files, run scripts and obtain output files here.
+**1)** Please create a directory named `ext/` (you may use another path as well). This is the working directory for network-to-policy consistency check and purpose extraction. We will copy input files, run scripts and obtain output files here.
 ```
 $ cd OVRseen/privacy_policy/network-to-policy_consistency
 OVRseen/privacy_policy/network-to-policy_consistency $ mkdir ext/
 ```
 
-**2)** Download the NLP model of PoliCheck from [here](https://drive.google.com/file/d/1yMB3TJt8oZX3-GHm9oB_eKU7oeJXfLbA/view?usp=sharing) and extract it to the working directory.
+**2)** Please download the NLP model of PoliCheck from [here](https://drive.google.com/file/d/1yMB3TJt8oZX3-GHm9oB_eKU7oeJXfLbA/view?usp=sharing). This model is to be saved and extracted into the working directory.
 ```
-OVRseen/privacy_policy/network-to-policy_consistency $ tar xvf /path/to/NlpFinalModel.tar.gz -C ext/
+OVRseen/privacy_policy/network-to-policy_consistency $ tar xvf NlpFinalModel.tar.gz -C ext/
 ```
 
 **3)** Copy the ontologies, synonym lists and the domain-to-entity mapping list to `data/` folder under the working directory:
