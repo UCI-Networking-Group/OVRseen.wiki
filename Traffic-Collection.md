@@ -97,7 +97,7 @@ OVRseen/network_traffic_analysis/traffic_collection/apk_processing $ python3 apk
 After downloading the APKs, this script will also generate a CSV file that contains the list of downloaded APKs (i.e., named `app-list-<date-time>.csv`); it maps app names to their respective package names.
 
 ## App Experiment
-**10)** Take an app to test from the list of downloaded APKs in **step 7)**. Run the script `frida_automate.sh` to repackage and reinstall the app's APK: this script is adapted from [appmon](https://github.com/dpnishant/appmon). For example, the following command is going to run the script for Beat Saber - Demo app. We can download the sample APK for this app (i.e., `com.beatgames.beatsaber.demo.apk`) by executing the following command.
+**10)** Take an app to test from the list of downloaded APKs in **step 7)**. Run the script `frida_automate.sh` to repackage and reinstall the app's APK: this script is adapted from [appmon](https://github.com/dpnishant/appmon). For example, the following command is going to run the script for Beat Saber - Demo app. We can download the sample APK for this app (i.e., `com.beatgames.beatsaber.demo.apk`) by executing the following command. This APK can be easily obtained by installing Beat Saber - Demo app, a free app on Oculus, and executing the command `adb pull`.
 ```
 OVRseen/network_traffic_analysis/traffic_collection/apk_processing $ gdown https://drive.google.com/uc?id=1tH7wrLn6XmIdztvcO5SZS1TyWY6jrZUl
 ```
