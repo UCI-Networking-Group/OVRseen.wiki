@@ -18,7 +18,7 @@ OVRseen/virtualenv $ source python3_venv.sh
 # Network Traffic
 We use [Frida](https://frida.re/) to bypass TLS certificate validation on Quest 2 and [AntMonitor](https://github.com/UCI-Networking-Group/AntMonitor) to capture network traffic in the form of PCAP files.
 
-## Prerequisites
+## Setup
 **1)** Please download [AntMonitor's version for `Android 10`](https://github.com/UCI-Networking-Group/AntMonitor/releases/tag/ovrseen_usenix) and compile it as per the provided instructions. Please install the APK file on the Quest 2 device using `adb install <AntMonitor-apk-name>.apk`. We then need to activate the traffic collection switch (can be found when clicking on **the three-horizontal bar sign** on the upper left-hand corner of the app) for the first time: we will be prompted to install AntMonitor's certificate. After accepting the certificate, we can deactivate the traffic collection switch and delete any saved PCAP files on the device's memory (i.e., in `/sdcard/anteater`) by running the following command.
 ```
 $ adb shell "rm -rf /sdcard/anteater/*"
