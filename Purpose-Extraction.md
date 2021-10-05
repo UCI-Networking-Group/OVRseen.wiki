@@ -8,7 +8,7 @@ Before we use OVRseen to perform privacy policy analysis using Polisis, we have 
 
 - **HTTP server:** Polisis takes the URL to a privacy policy webpage as an input. It then crawls the webpage, runs NLP models on their server, and performs the analysis. We observed that not all websites can be successfully crawled by Polisis, and some privacy policies we collected were not in HTML format. In order to make Polisis work flawlessly, we recommend that one host the privacy policy HTML files on their own webserver and use this as an input to Polisis. One can purchase a cheap VPS (e.g. Amazon EC2/Lightsail) for this purpose.
 
-### Setting Up Webserver to Host Privacy Policies
+### Setting Up a Web Server to Host Privacy Policies
 
 There are different ways to host HTML files on the Internet. Here, we assume two things: (1) NGINX http server software installed on a Linux server, and (2) a publicly accessible IP or domain (e.g., `203.0.113.113`).
 
@@ -53,14 +53,14 @@ OVRseen/privacy_policy/purpose_extraction $ python3 analyze_polisis.py ext/polis
 
 # Extracting Purposes
 
-**7)** Use `process-polisis-analysis-json.py` script to process raw Polisis output and run PoliCheck text preprocessor and pattern extraction on Polisis segments, so we can map between Polisis segments and PoliCheck sentences in the following step.
+To extract data collection purposes, we need to process the output from Polisis in **step 6)**. The output (i.e., `polisis.zip`) is also available in `intermediate_outputs` folder of our released datasets. Our `extract_datasets.sh` should find and copy the right files into the right locations in OVRseen's directory structure. If this script has not been run, please move `polisis.zip` into `ext/` and run the following command.
+```
+OVRseen/privacy_policy/purpose_extraction/ext $ unzip polisis.zip
+```
+Then, we run the following commands to map the data flows analyzed by PoliCheck to the text segments annotated with purposes by Polisis. This process is explained in detail in **Section 4.2** in our paper.
 ```
 OVRseen/privacy_policy/purpose_extraction $ python3 process-polisis-analysis-json.py ext
-```
-
-**8)** Run `extract-polisis-purpose.py` to map annotated purposes from Polisis back to PoliCheck results.
-```
 OVRseen/privacy_policy/purpose_extraction $ python3 extract-polisis-purpose.py ext
 ```
 
-After this, you will get `ext/policheck_results_w_purposes_expanded.csv`. Data in Section 4.2 and Figure 7 can be derived from it.
+Finally, we will obtain `ext/policheck_results_w_purposes_expanded.csv`. The results we reported in **Section 4.2** and **Figure 7** were obtained from this output CSV file.
