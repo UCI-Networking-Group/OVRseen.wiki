@@ -1,4 +1,4 @@
-This page explains the general steps for checking network-to-policy consistency in OVRseen.
+This page explains OVRseen's workflow for checking network-to-policy consistency in OVRseen.
 
 # Dependencies
 The following dependencies have been installed in the provided VM.
