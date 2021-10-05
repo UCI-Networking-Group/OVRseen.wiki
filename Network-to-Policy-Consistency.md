@@ -18,7 +18,6 @@ OVRseen/virtualenv $ source python3_venv.sh
 
 **1)** Please create a directory named `ext/`. This is the working directory for [network-to-policy consistency analysis](https://github.com/UCI-Networking-Group/OVRseen/wiki/Network-to-Policy-Consistency) and [purpose extraction](https://github.com/UCI-Networking-Group/OVRseen/wiki/Purpose-Extraction). We will copy input files, run scripts, and obtain output files here.
 ```
-$ cd OVRseen/privacy_policy/network-to-policy_consistency
 OVRseen/privacy_policy/network-to-policy_consistency $ mkdir ext/
 ```
 
@@ -28,19 +27,20 @@ OVRseen/privacy_policy/network-to-policy_consistency $ gdown https://drive.googl
 OVRseen/privacy_policy/network-to-policy_consistency $ tar xvf NlpFinalModel.tar.gz -C ext/
 ```
 
-**3)** Please copy the ontologies, synonym lists and the domain-to-entity mapping list to `data/` folder under the working directory:
+**3)** Please copy the ontologies, synonym lists, and the domain-to-entity mapping list into `data/`.
 ```
 OVRseen/privacy_policy/network-to-policy_consistency $ mkdir -p ext/data
 OVRseen/privacy_policy/network-to-policy_consistency $ cp ontology/*.{gml,yml} ext/data/
 ```
+These data and entity ontology files contain the structures that correspond to **Figure 3** and **Section 4.1.2** in our paper.
 
-**4)** Please download app privacy policies from our dataset and save the zipped file into the working directory. Then, please run `process_zipped_policies.py` to generate HTML files of privacy policies into `html_policies` folder under the working directory:
+**4)** Please find `privacy_policies.zip` in our released datasets. Our `extract_datasets.sh` should find and copy the right files into the right locations in OVRseen's directory structure. If this script has not been run, please copy `privacy_policies.zip` into `network-to-policy_consistency`. The following commands will unzip it and run `process_zipped_policies.py` to extract and copy the HTML files of privacy policies into `html_policies`.
 ```
 OVRseen/privacy_policy/network-to-policy_consistency $ unzip privacy_policies.zip
 OVRseen/privacy_policy/network-to-policy_consistency $ python3 process_zipped_policies.py privacy_policies ext/html_policies
 ```
 
-**5)** Please generate `policheck_flows.csv` (i.e., the input CSV file that contains data flow tuples) from the `all-merged-with-esld-engine-privacy-developer-party.csv` file obtained from the [**Post-processing**](https://github.com/UCI-Networking-Group/OVRseen/wiki/Post-processing) step. This `all-merged-with-esld-engine-privacy-developer-party.csv` is also available in `intermediate_outputs` folder of our released dataset.
+**5)** Please generate `policheck_flows.csv` (i.e., the input CSV file that contains data flow tuples) from the `all-merged-with-esld-engine-privacy-developer-party.csv` file obtained from the [OVRseen's post-processing](https://github.com/UCI-Networking-Group/OVRseen/wiki/Post-processing) step. `all-merged-with-esld-engine-privacy-developer-party.csv` is also available, for convenience, in `intermediate_outputs` folder of our released datasets.
 ```
 OVRseen/privacy_policy/network-to-policy_consistency $ python3 preprocess_policheck_flows.py all-merged-with-esld-engine-privacy-developer-party.csv ext/data/policheck_flows.csv
 ```
@@ -63,54 +63,55 @@ ext
 ```
 
 # Analyzing Network-to-Policy Consistency
-## Base Experiment
+## Preparing PoliCheck
+The following steps prepares PoliCheck before we perform the actual steps for network-to-policy consistency analysis.
 
-**6)** Run PoliCheck's HTML preprocessor to generate plain text version of privacy policies.
+**6)** Please run PoliCheck's HTML preprocessor to generate the plain texts for privacy policies.
 ```
 OVRseen/privacy_policy/network-to-policy_consistency $ python3 Preprocessor.py -i ext/html_policies -o ext/plaintext_policies
 ```
 
-**7)** Generate an empty privacy policy for each app without privacy policies, so PoliCheck will count flows of these apps as omitted disclosures:
+**7)** Please execute the following command to generate an empty privacy policy for each app that we did not find a privacy policy for. In this case, PoliCheck will eventually classify data flows of these apps as omitted disclosures.
 ```
 OVRseen/privacy_policy/network-to-policy_consistency $ awk -F, 'NR > 1 { print $1 }' ext/data/policheck_flows.csv | sort -u | xargs -i touch ext/plaintext_policies/{}.txt
 ```
 
-**8)** Run PoliCheck's NLP pattern extraction code. This step can take tens of minutes.
+**8)** Please run PoliCheck's NLP pattern extraction code. This step can take tens of minutes.
 ```
 OVRseen/privacy_policy/network-to-policy_consistency $ python3 PatternExtractionNotebook.py ext/
 ```
 
-**9)** Run our first-party name extractor to resolve non-pronoun first-party entity names.
+**9)** Please run our first-party name extractor to resolve non-pronoun first-party entity names.
 ```
 OVRseen/privacy_policy/network-to-policy_consistency $ python3 CollectFirstPartyNames.py ext/
 ```
 
-We copy the directory here for generating results in the next section.
+At this point, we need to make a copy of the `ext/` folder since in the next steps, we are going to run the network-to-policy consistency analysis in two scenarios: **(1) without**, and **(2) with** third-party privacy policies as explained in **Section 4.1.3** in our paper.
 ```
 OVRseen/privacy_policy/network-to-policy_consistency $ cp -r ext/ ext2/
 ```
 
-**10)** Run the code to detect references to third-party privacy policies so our modified PoliCheck will include them as a part of the app's privacy policy.
+**10)** Please run the code to detect references to third-party privacy policies so our modified PoliCheck will include them as a part of the app's privacy policy.
 ```
 OVRseen/privacy_policy/network-to-policy_consistency $ python3 detect_third_party_policies.py ext/
 ```
 
-**11)** Run the consistency analysis code of PoliCheck:
+**11)** Please run the following commands to perform the network-to-policy consistency analysis.
 ```
 OVRseen/privacy_policy/network-to-policy_consistency $ python3 ConsistencyAnalysis.py ext/
 OVRseen/privacy_policy/network-to-policy_consistency $ python3 RemoveSameSentenceContradictions.py ext/
 OVRseen/privacy_policy/network-to-policy_consistency $ python3 DisclosureClassification.py ext/
 ```
 
-After this step, we will get the output file `ext/policheck_results.csv`.
+After this step, we will get the output file `ext/policheck_results.csv`. This output file contains the network-to-policy consistency analysis result without including third-party privacy policies if they are not specified by the app's privacy policy.
 
 ## Inclusion of Third-party Privacy Policies
 
-To obtain results in the part _Referencing Oculus and Unity privacy policies_ in Section 4.1.3, we continue from Step **9)** above. We have copied the working directory at this step to `ext2/` for generating new results.
+_Referencing Oculus and Unity privacy policies_ in **Section 4.1.3** in our paper discusses our results when including third-party privacy policies by default (even when they are not specified by the app's privacy policy). To reproduce these results, we have copied the content of `ext/` into `ext2/` after **step 9)** above.
 
-When generating `policheck_flows.csv` in Step **5)**, the script has already include the Oculus privacy policy for all apps and the Unity privacy policy for Unity-based apps in the `extra_policies` column in the CSV file. Step **10)** will actually overwrite the `extra_policies` column with actually referred privacy policies. So to obtain the results of the idea case we want, simply skip Step **10)** and do Step **11)**.
+When generating `policheck_flows.csv` in **step 5)**, the script has already included the Oculus privacy policy for all apps and the Unity privacy policy for Unity-based apps in the `extra_policies` column in the CSV file. **Step 10)** overwrites the `extra_policies` column in the CSV file with the actual references of the privacy policies.
 
-**11b)** Run the consistency analysis code of PoliCheck:
+**12)** Please re-run the network-to-policy consistency analysis.
 ```
 OVRseen/privacy_policy/network-to-policy_consistency $ python3 ConsistencyAnalysis.py ext2/
 OVRseen/privacy_policy/network-to-policy_consistency $ python3 RemoveSameSentenceContradictions.py ext2/
@@ -121,10 +122,10 @@ The output is in `ext2/policheck_results.csv`.
 
 # Making Plots
 
-**12)** To generate plots in the paper, run `make_plots.py` with two working directories.
+**13)** To generate plots in the paper, please run `make_plots.py` on the results we have obtained in `ext/` and `ext2/`.
 
 ```
 OVRseen/privacy_policy/network-to-policy_consistency $ python3 make_plots.py ext/ ext2/
 ```
 
-Plots are saved as PDF files inside `ext/plots/` folder.
+The plots we showed in **Figures 4, 5, and 6** in our paper are generated as PDF files inside `ext/plots/`.
