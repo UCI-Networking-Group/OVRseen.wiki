@@ -124,9 +124,11 @@ OVRseen/privacy_policy/network-to-policy_consistency $ python3 DisclosureClassif
 
 The output is in `ext2/policheck_results.csv`. This output file contains the network-to-policy consistency analysis result when including the Oculus privacy policy (and Unity privacy policy for Unity apps) by default.
 
+**Section 4.1.3 in our paper** were written based on the statistics reported in `ext/policheck_results.csv` and `ext2/policheck_results.csv`.
+
 # Generating Plots
 
-**14)** Please run `make_plots.py` on the results we have obtained in `ext/` and `ext2/` to regenerate plots we presented in our paper.
+**14)** Please run `make_plots.py` to regenerate plots we presented in our paper based on the outputs in `ext/` and `ext2/`.
 
 ```
 OVRseen/privacy_policy/network-to-policy_consistency $ python3 make_plots.py ext/ ext2/
