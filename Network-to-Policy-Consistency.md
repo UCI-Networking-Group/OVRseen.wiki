@@ -13,11 +13,10 @@ Please also run the following command to activate a Python virtual environment (
 ```
 OVRseen/virtualenv $ source python3_venv.sh
 ```
-We can invoke the `deactivate` command to deactivate the virtual environment.
 
 # Setup
 
-**1)** Please create a directory named `ext/` (you may use another path as well). This is the working directory for network-to-policy consistency check and purpose extraction. We will copy input files, run scripts and obtain output files here.
+**1)** Please create a directory named `ext/`. This is the working directory for [network-to-policy consistency analysis](https://github.com/UCI-Networking-Group/OVRseen/wiki/Network-to-Policy-Consistency) and [purpose extraction](https://github.com/UCI-Networking-Group/OVRseen/wiki/Purpose-Extraction). We will copy input files, run scripts, and obtain output files here.
 ```
 $ cd OVRseen/privacy_policy/network-to-policy_consistency
 OVRseen/privacy_policy/network-to-policy_consistency $ mkdir ext/
