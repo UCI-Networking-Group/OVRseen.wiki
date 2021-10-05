@@ -1,4 +1,4 @@
-This page explains the general steps for collecting network traffic from VR apps.
+This page explains OVRseen's workflow for collecting network traffic from VR apps.
 
 # Dependencies
 The following dependencies have been installed in the provided VM.
