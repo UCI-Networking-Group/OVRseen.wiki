@@ -64,3 +64,5 @@ OVRseen/privacy_policy/purpose_extraction $ python3 extract-polisis-purpose.py e
 ```
 
 Finally, we will obtain `ext/policheck_results_w_purposes_expanded.csv`. The results we reported in **Section 4.2** and **Figure 7** were obtained from this output CSV file.
+
+https://drive.google.com/file/d/1tYytiI5PKkBsM08iMMuiCZSpth-_6RwR/view?usp=sharing
