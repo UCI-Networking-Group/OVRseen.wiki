@@ -32,7 +32,7 @@ server {
 ```
 Finally, after being set up properly, we should be able to access privacy policies through `http://203.0.113.113/ovrseen/privacy-policies/`.
 
-## Run Polisis
+## Running the Analysis through Polisis API
 
 We will re-use `ext/` we created when performing [OVRseen's network-to-policy consistency](https://github.com/UCI-Networking-Group/OVRseen/wiki/Network-to-Policy-Consistency) part after running all the steps.
 
