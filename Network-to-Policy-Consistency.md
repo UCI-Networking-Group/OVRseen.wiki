@@ -106,11 +106,16 @@ OVRseen/privacy_policy/network-to-policy_consistency $ python3 DisclosureClassif
 
 After this step, we will get the output file `ext/policheck_results.csv`. This output file contains the network-to-policy consistency analysis result without including third-party privacy policies if they are not specified by the app's privacy policy.
 
-## Inclusion of Third-party Privacy Policies
+## Referencing Oculus and Unity Privacy Policies
 
-_Referencing Oculus and Unity privacy policies_ in **Section 4.1.3** in our paper discusses our results when including third-party privacy policies by default (even when they are not specified by the app's privacy policy). To reproduce these results, we have copied the content of `ext/` into `ext2/` after **step 9)** above. In this case, we are going to re-run the network-to-policy consistency analysis on `ext2/` without trying to detect third-party privacy policies referenced by the app's privacy policy, and just including the Oculus privacy policy (and Unity privacy policy for Unity apps) by default.
+_Referencing Oculus and Unity privacy policies_ in **Section 4.1.3** in our paper discusses our results when including third-party privacy policies by default (even when they are not specified by the app's privacy policy). To reproduce these results, we have copied the content of `ext/` into `ext2/` after **step 9)** above.
 
-**12)** Please re-run the network-to-policy consistency analysis.
+**12)** Please re-run the following command to add references to Oculus privacy policy (and Unity privacy policy for Unity apps) by default, in addition to the existing references to other third-party privacy policies already specified in the app's privacy policy.
+```
+OVRseen/privacy_policy/network-to-policy_consistency $ python3 detect_third_party_policies.py ext2/ append
+```
+
+**13)** Please re-run the network-to-policy consistency analysis.
 ```
 OVRseen/privacy_policy/network-to-policy_consistency $ python3 ConsistencyAnalysis.py ext2/
 OVRseen/privacy_policy/network-to-policy_consistency $ python3 RemoveSameSentenceContradictions.py ext2/
