@@ -7,10 +7,9 @@ Please also run the following command to activate a Python virtual environment (
 OVRseen/virtualenv $ source python3_venv.sh
 ```
 
-# App Corpus
+# Crawling App Stores
 We use [Selenium](https://selenium-python.readthedocs.io/getting-started.html) and [ChromeDriver](https://sites.google.com/a/chromium.org/chromedriver/downloads) to crawl the official Oculus and SideQuest app stores. The crawler script will give us the most up-to-date list of all apps in both app stores in the form of CSV files.
 
-## Crawling App Stores
 **1)** We first go to the crawler scripts and run the scripts with the option `--links_only` to produce a JSON file that contains all of the links to each app's webpage on an app store. `/usr/bin/chromedriver` is the path to the binary of the installed `chromedriver`.
 ```
 $ cd OVRseen/supplementary_code/store_extraction/
