@@ -86,12 +86,13 @@ OVRseen/privacy_policy/network-to-policy_consistency $ python3 PatternExtraction
 OVRseen/privacy_policy/network-to-policy_consistency $ python3 CollectFirstPartyNames.py ext/
 ```
 
+## Running the Analysis
 At this point, we need to make a copy of the `ext/` folder since in the next steps, we are going to run the network-to-policy consistency analysis in two scenarios: **(1) without**, and **(2) with** third-party privacy policies as explained in **Section 4.1.3** in our paper.
 ```
 OVRseen/privacy_policy/network-to-policy_consistency $ cp -r ext/ ext2/
 ```
 
-**10)** Please run the code to detect references to third-party privacy policies so our modified PoliCheck will include them as a part of the app's privacy policy.
+**10)** Please run the following command to detect references to third-party privacy policies specified in the app's privacy policy.
 ```
 OVRseen/privacy_policy/network-to-policy_consistency $ python3 detect_third_party_policies.py ext/
 ```
@@ -107,9 +108,7 @@ After this step, we will get the output file `ext/policheck_results.csv`. This o
 
 ## Inclusion of Third-party Privacy Policies
 
-_Referencing Oculus and Unity privacy policies_ in **Section 4.1.3** in our paper discusses our results when including third-party privacy policies by default (even when they are not specified by the app's privacy policy). To reproduce these results, we have copied the content of `ext/` into `ext2/` after **step 9)** above.
-
-When generating `policheck_flows.csv` in **step 5)**, the script has already included the Oculus privacy policy for all apps and the Unity privacy policy for Unity-based apps in the `extra_policies` column in the CSV file. **Step 10)** overwrites the `extra_policies` column in the CSV file with the actual references of the privacy policies.
+_Referencing Oculus and Unity privacy policies_ in **Section 4.1.3** in our paper discusses our results when including third-party privacy policies by default (even when they are not specified by the app's privacy policy). To reproduce these results, we have copied the content of `ext/` into `ext2/` after **step 9)** above. In this case, we are going to re-run the network-to-policy consistency analysis on `ext2/` without trying to detect third-party privacy policies referenced by the app's privacy policy, and just including the Oculus privacy policy (and Unity privacy policy for Unity apps) by default.
 
 **12)** Please re-run the network-to-policy consistency analysis.
 ```
@@ -118,11 +117,11 @@ OVRseen/privacy_policy/network-to-policy_consistency $ python3 RemoveSameSentenc
 OVRseen/privacy_policy/network-to-policy_consistency $ python3 DisclosureClassification.py ext2/
 ```
 
-The output is in `ext2/policheck_results.csv`.
+The output is in `ext2/policheck_results.csv`. This output file contains the network-to-policy consistency analysis result when including the Oculus privacy policy (and Unity privacy policy for Unity apps) by default.
 
-# Making Plots
+# Generating Plots
 
-**13)** To generate plots in the paper, please run `make_plots.py` on the results we have obtained in `ext/` and `ext2/`.
+**13)** Please run `make_plots.py` on the results we have obtained in `ext/` and `ext2/` to regenerate plots we presented in our paper.
 
 ```
 OVRseen/privacy_policy/network-to-policy_consistency $ python3 make_plots.py ext/ ext2/
