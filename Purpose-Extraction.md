@@ -52,3 +52,15 @@ OVRseen/privacy_policy/purpose_extraction $ python3 analyze_polisis.py ext/polis
 ```
 
 # Extracting Purposes
+
+**7)** Use `process-polisis-analysis-json.py` script to process raw Polisis output and run PoliCheck text preprocessor and pattern extraction on Polisis segments, so we can map between Polisis segments and PoliCheck sentences in the following step.
+```
+OVRseen/privacy_policy/purpose_extraction $ python3 process-polisis-analysis-json.py ext
+```
+
+**8)** Run `extract-polisis-purpose.py` to map annotated purposes from Polisis back to PoliCheck results.
+```
+OVRseen/privacy_policy/purpose_extraction $ python3 extract-polisis-purpose.py ext
+```
+
+After this, you will get `ext/policheck_results_w_purposes_expanded.csv`. Data in Section 4.2 and Figure 7 can be derived from it.
