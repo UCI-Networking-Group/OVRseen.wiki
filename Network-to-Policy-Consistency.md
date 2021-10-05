@@ -41,9 +41,9 @@ OVRseen/privacy_policy/network-to-policy_consistency $ unzip privacy_policies.zi
 OVRseen/privacy_policy/network-to-policy_consistency $ python3 process_zipped_policies.py privacy_policies ext/html_policies
 ```
 
-**5)** Generate `policheck_flows.csv`, the input CSV file that contains network flow tuples of all apps, from **PLACEHOLDER** file obtained from the [**Post-processing**](https://github.com/UCI-Networking-Group/OVRseen/wiki/Post-processing) step.
+**5)** Please generate `policheck_flows.csv` (i.e., the input CSV file that contains data flow tuples) from the `all-merged-with-esld-engine-privacy-developer-party.csv` file obtained from the [**Post-processing**](https://github.com/UCI-Networking-Group/OVRseen/wiki/Post-processing) step. This `all-merged-with-esld-engine-privacy-developer-party.csv` is also available in `intermediate_outputs` folder of our released dataset.
 ```
-OVRseen/privacy_policy/network-to-policy_consistency $ python3 preprocess_policheck_flows.py /path/to/all-merged-with-esld-engine-privacy-developer-party.csv ext/data/policheck_flows.csv
+OVRseen/privacy_policy/network-to-policy_consistency $ python3 preprocess_policheck_flows.py all-merged-with-esld-engine-privacy-developer-party.csv ext/data/policheck_flows.csv
 ```
 
 After above steps, the `ext/` folder should look like this:
