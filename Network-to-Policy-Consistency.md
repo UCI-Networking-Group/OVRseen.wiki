@@ -66,7 +66,7 @@ ext
 ## Preparing PoliCheck
 The following steps prepares PoliCheck before we perform the actual steps for network-to-policy consistency analysis.
 
-**6)** Please run PoliCheck's HTML preprocessor to generate the plain texts for privacy policies.
+**6)** Please run PoliCheck's HTML pre-processor to generate the plain texts for privacy policies.
 ```
 OVRseen/privacy_policy/network-to-policy_consistency $ python3 Preprocessor.py -i ext/html_policies -o ext/plaintext_policies
 ```
