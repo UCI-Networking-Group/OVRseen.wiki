@@ -126,7 +126,7 @@ The output is in `ext2/policheck_results.csv`. This output file contains the net
 
 # Generating Plots
 
-**13)** Please run `make_plots.py` on the results we have obtained in `ext/` and `ext2/` to regenerate plots we presented in our paper.
+**14)** Please run `make_plots.py` on the results we have obtained in `ext/` and `ext2/` to regenerate plots we presented in our paper.
 
 ```
 OVRseen/privacy_policy/network-to-policy_consistency $ python3 make_plots.py ext/ ext2/
