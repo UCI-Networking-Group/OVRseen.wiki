@@ -26,7 +26,6 @@ $ adb shell "rm -rf /sdcard/anteater/*"
 
 **2)** Set up `Frida` libraries, and set up the local keystore that will be used to sign the repackaged app. Please use `password` as the password for the keystore and input arbitrary user information when prompted.
 ```
-$ cd OVRseen/network_traffic_analysis/traffic_collection/apk_processing
 OVRseen/network_traffic_analysis/traffic_collection/apk_processing $ ./getlibs.sh
 OVRseen/network_traffic_analysis/traffic_collection/apk_processing $ keytool -genkey -v -keystore appmon.keystore -alias mykeyaliasname -keyalg RSA -keysize 2048 -validity 10000
 ```
