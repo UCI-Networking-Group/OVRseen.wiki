@@ -61,6 +61,7 @@ OVRseen/network_traffic_analysis/traffic_collection/apk_processing $ keytool -ge
 **3)** Download the `libunity` zipped file and put it in the `OVRseen/network_traffic_analysis/traffic_collection/cert_validation_bypass` folder and unzip it (into the folder `unity_so_files`). Please ensure that we have enough free space on disk because the size of the folder is going to be around 19GB unzipped.
 ```
 OVRseen/network_traffic_analysis/traffic_collection/cert_validation_bypass $ gdown https://drive.google.com/uc?id=1sQYhb4FlFKMz_LVg4_sZfxmw0N1JQXGX
+VRseen/network_traffic_analysis/traffic_collection/cert_validation_bypass $ unzip unity_so_files.zip
 ```
 
 ## Wireless Testing
