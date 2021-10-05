@@ -6,7 +6,13 @@ The entire workflow of OVRseen's network traffic part requires a real Oculus Que
 ### Traffic Collection
 When a Quest 2 device is not available, we cannot perform the entire [traffic collection flow](https://github.com/UCI-Networking-Group/OVRseen/wiki/Traffic-Collection). On the other hand, it took our team days/weeks to collect network traffic for 140 VR apps. Thus, this would be impractical for OVRseen's quick demo.
 
-Nevertheless, we can still run the APK repackaging part that consists of [**step 2)** of the **Setup**](https://github.com/UCI-Networking-Group/OVRseen/wiki/Traffic-Collection#setup) and [**step 10)** of the **App Experiment**](https://github.com/UCI-Networking-Group/OVRseen/wiki/Traffic-Collection#app-experiment) to get a glimpse of OVRseen's traffic collection. For convenience, we provide a sample APK from a free Oculus app to test this part (please see [**step 10)** of the **App Experiment**](https://github.com/UCI-Networking-Group/OVRseen/wiki/Traffic-Collection#app-experiment)).
+Nevertheless, we can still run the APK repackaging part that consists of [**step 2)** of the **Setup**](https://github.com/UCI-Networking-Group/OVRseen/wiki/Traffic-Collection#setup) and [**step 10)** of the **App Experiment**](https://github.com/UCI-Networking-Group/OVRseen/wiki/Traffic-Collection#app-experiment) to get a glimpse of OVRseen's traffic collection. For convenience, we provide a sample APK from a free Oculus app to test this part (please see [**step 10)** of the **App Experiment**](https://github.com/UCI-Networking-Group/OVRseen/wiki/Traffic-Collection#app-experiment)). When running the APK repackaging without the actual Quest 2 device being connected, we will see an error message that the script cannot find the device such as the following.
+```
+error: no devices found
+adb: error: failed to get feature set: no devices found
+- waiting for device -
+```
+Please ignore this message and press `Ctrl+C` to abort the app installation process.
 
 ### Post-processing
 For post-processing, one can run OVRseen on a newly collected network traffic or on our network traffic dataset. Running the [entire post-processing workflow](https://github.com/UCI-Networking-Group/OVRseen/wiki/Post-processing) on our entire network traffic dataset (collected from 140 VR apps) can take, at least, a few hours. Alternatively, one can download the dataset partially and run OVRseen's post-processing workflow on the partial dataset. From this part, we can reproduce **Figure 2** and **Table 3** in our paper if we run OVRseen's post-processing on our entire network traffic dataset.
