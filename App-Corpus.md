@@ -6,7 +6,6 @@ Please also run the following command to activate a Python virtual environment (
 ```
 OVRseen/virtualenv $ source python3_venv.sh
 ```
-We can invoke the `deactivate` command to deactivate the virtual environment.
 
 # App Corpus
 We use [Selenium](https://selenium-python.readthedocs.io/getting-started.html) and [ChromeDriver](https://sites.google.com/a/chromium.org/chromedriver/downloads) to crawl the official Oculus and SideQuest app stores. The crawler script will give us the most up-to-date list of all apps in both app stores in the form of CSV files.
