@@ -21,3 +21,11 @@ Please visit the page [A Glance at OVRseen](https://github.com/UCI-Networking-Gr
 
 ## Supplementary Code
 We also release some [supplementary code](https://github.com/UCI-Networking-Group/OVRseen/wiki/Traffic-Collection#app-corpus). We wrote scripts that use [Selenium](https://selenium-python.readthedocs.io/getting-started.html) and [ChromeDriver](https://sites.google.com/a/chromium.org/chromedriver/downloads) to crawl the app stores. Please look into `OVRseen/supplementary_code` and [this Wiki page about our app corpus](https://github.com/UCI-Networking-Group/OVRseen/wiki/App-Corpus). This crawler corresponds to the description of app stores and app selection in **Section 2** in our paper.
+
+## Dependencies
+Please see OVRseen's dependencies in the respective Wiki pages for each part:
+- [**Traffic collection:**](https://github.com/UCI-Networking-Group/OVRseen/wiki/Traffic-Collection)
+- [**Post-processing:**](https://github.com/UCI-Networking-Group/OVRseen/wiki/Post-processing)
+- [**Network-to-policy consistency:**](https://github.com/UCI-Networking-Group/OVRseen/wiki/Network-to-Policy-Consistency)
+- [**Purpose extraction:**](https://github.com/UCI-Networking-Group/OVRseen/wiki/Purpose-Extraction)
+These dependencies have been taken care of in the provided Ubuntu 20.04.3 LTS virtual machine (VM).
