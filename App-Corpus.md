@@ -4,7 +4,7 @@ The following dependencies have been installed in the provided VM.
 
 Please also run the following command to activate a Python virtual environment (with the right dependencies) before using OVRseen.
 ```
-OVRseen/virtualenv $ source python3_venv.sh
+OVRseen/virtualenv $ ./python3_venv.sh
 ```
 
 # Crawling App Stores
