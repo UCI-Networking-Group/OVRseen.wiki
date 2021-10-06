@@ -15,7 +15,7 @@ adb: error: failed to get feature set: no devices found
 Please ignore this message and press `Ctrl+C` to abort the failed installation process.
 
 ### Post-processing
-For post-processing, one can run OVRseen on a newly collected network traffic or on our network traffic dataset. Running the [entire post-processing workflow](https://github.com/UCI-Networking-Group/OVRseen/wiki/Post-processing) on our entire network traffic dataset (collected from 140 VR apps) can take, at least, a few hours. Alternatively, one can download the dataset partially and run OVRseen's post-processing workflow on the partial dataset. From this part, we can reproduce **Figure 2** and **Table 3** in our paper if we run OVRseen's post-processing on our entire network traffic dataset.
+The entire workflow of [OVRseen's post-processing](https://github.com/UCI-Networking-Group/OVRseen/wiki/Post-processing) can be run on our entire network traffic dataset (collected from 140 VR apps): this can take a few hours (and up to 20GB of RAM). Alternatively, one can OVRseen's post-processing on the partial dataset (e.g., we only place PCAP files from `Oculus-Paid` inside `OVRseen/network_traffic/post-processing/PCAPs`). We provide the generated files in `intermediate_outputs` in our released datasets for your reference. From this part, we can reproduce our detailed results we reported in **Sections 3.3 and 3.4** in our paper. We have also provided scripts that will reproduce **Tables 1, 2, 3** and **Figure 2** in our paper if we run OVRseen's post-processing on our entire network traffic dataset.
 
 ## Privacy Policy
 
