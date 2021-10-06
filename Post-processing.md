@@ -35,7 +35,18 @@ OVRseen/network_traffic/post-processing $ cd PCAPs/SideQuest/; unzip "*.zip"; cd
 ```
 OVRseen/network_traffic/post-processing $ python3 process_pcaps.py PCAPs .
 ```
-When the script finishes, we should find the output file `all-merged-with-esld-engine-privacy-developer-party.csv` in `PCAPs/`. This is the main output of OVRseen's post-processing: **Sections 3.3 and 3.4** were written based on this file; **Tables 1, 2, 3** and **Figure 2** were  generated also based on this file.
+When the script finishes, we should find the output file `all-merged-with-esld-engine-privacy-developer-party.csv` in `PCAPs/`. Nevertheless, this output CSV file only contains the statistics for the `Oculus-Paid` apps. To rerun OVRseen's post-processing, one would need around 20GB of RAM and more than 50GB of disk space, while the current VM only has 4GB of RAM and 30GB of disk space. Currently, the `extract_datasets.sh` script only copies and unzips the PCAP files for `Oculus-Paid`. If you can provide enough RAM and disk space for post-processing the entire network traffic dataset, please uncomment these two lines in the `extract_datasets.sh` script
+```
+#unzip "../network_traffic/post-processing/PCAPs/Oculus-Paid/*.zip" -d ../network_traffic/post-processing/PCAPs/Oculus-Paid/
+#unzip "../network_traffic/post-processing/PCAPs/SideQuest/*.zip" -d ../network_traffic/post-processing/PCAPs/SideQuest/
+```
+and comment out the following two lines in the script.
+```
+rm -rf ../network_traffic/post-processing/PCAPs/Oculus-Free/
+rm -rf ../network_traffic/post-processing/PCAPs/SideQuest/
+```
+
+This is the main output of OVRseen's post-processing: **Sections 3.3 and 3.4** were written based on this file; **Tables 1, 2, 3** and **Figure 2** were  generated also based on this file.
 
 # Regenerating Plots and Tables
 **4)**
