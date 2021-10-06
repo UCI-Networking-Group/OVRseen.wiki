@@ -44,6 +44,7 @@ OVRseen/privacy_policy/network-to-policy_consistency $ python3 process_zipped_po
 ```
 OVRseen/privacy_policy/network-to-policy_consistency $ python3 preprocess_policheck_flows.py all-merged-with-esld-engine-privacy-developer-party.csv ext/data/policheck_flows.csv
 ```
+This `policheck_flows.csv` can also be found in `intermediate_outputs` of our released datasets.
 
 After above steps, the `ext/` folder should look like this:
 ```
@@ -66,7 +67,7 @@ ext
 ## Preparing PoliCheck
 The following steps prepares PoliCheck before we perform the actual steps for network-to-policy consistency analysis.
 
-**6)** Please run PoliCheck's HTML pre-processor to generate the plain texts for privacy policies.
+**6)** Please run PoliCheck's HTML pre-processor to generate the plain texts for privacy policies. These plain texts can also be found in `intermediate_outputs` of our released datasets.
 ```
 OVRseen/privacy_policy/network-to-policy_consistency $ python3 Preprocessor.py -i ext/html_policies -o ext/plaintext_policies
 ```
