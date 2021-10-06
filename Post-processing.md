@@ -18,7 +18,7 @@ OVRseen/virtualenv $ source python3_venv.sh
 # Setup
 We can use OVRseen to post-process network traffic from new data collection of other VR apps. However, the following steps assume that we use our released datasets.
 
-**1)** Please copy the PCAP files from `pcaps` (i.e., `PCAPs.zip`) in our released datasets. Our `extract_datasets.sh` script should have found and copied the right files into the right locations in OVRseen's directory structure. If this script has not been run, please move `PCAPs.zip` into post-processing/ and run the following commands to unzip all the PCAP files.
+**1)** Please copy the PCAP files from `pcaps` (i.e., `PCAPs.zip`) in our released datasets. Our `extract_datasets.sh` script should have found and copied the right files into the right locations in OVRseen's directory structure. If this script has not been run, please move `PCAPs.zip` into `post-processing/` and run the following commands to unzip all the PCAP files.
 ```
 OVRseen/network_traffic/post-processing $ unzip PCAPs.zip
 OVRseen/network_traffic/post-processing $ cd PCAPs/Oculus-Free/; unzip "*.zip"; cd ../../
