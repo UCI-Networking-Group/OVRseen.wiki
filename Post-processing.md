@@ -1,4 +1,4 @@
-This page explains OVRseen's workflow for post-processing the network traffic data that was collected from Oculus apps.
+This page explains OVRseen's workflow for post-processing the network traffic collected from VR apps.
 
 # Dependencies
 
@@ -14,35 +14,26 @@ Please also run the following command to activate a Python virtual environment (
 OVRseen/virtualenv $ source python3_venv.sh
 ```
 
+## Post-processing PCAP Files
 # Setup
+We can use OVRseen to post-process network traffic from new data collection of other VR apps. However, the following steps assume that we use our released datasets.
 
-1. You need the OVRseen [Network Traffic Dataset](#TBD) (if you do not already have it)
-   1. Save it: `~/Downloads/PCAPs.zip`
-   1. Unzip the file
-1. You need the OVRseen [App Store CSVs](#TBD) (if you do not already have it)
-   1. Save it: `~/Downloads/AppStoreCSVs.zip`
-   1. Unzip the file
+**1)** Please copy the PCAP files from `pcaps` (i.e., `PCAPs.zip`) in our released datasets. Our `extract_datasets.sh` script should have found and copied the right files into the right locations in OVRseen's directory structure. If this script has not been run, please move `PCAPs.zip` into post-processing/ and run the following commands to unzip all the PCAP files.
+```
+OVRseen/network_traffic/post-processing $ unzip PCAPs.zip
+OVRseen/network_traffic/post-processing $ cd PCAPs/Oculus-Free/; unzip "*.zip"; cd ../../
+OVRseen/network_traffic/post-processing $ cd PCAPs/Oculus-Paid/; unzip "*.zip"; cd ../../
+OVRseen/network_traffic/post-processing $ cd PCAPs/SideQuest/; unzip "*.zip"; cd ../../
+```
 
-# Post-processing
+**2)** Please also copy the CSV files that contain app information from both Oculus and SideQuest app stores (i.e., `all_150_top_apps.csv`, `oculus_store_apps.csv`, and `sidequest_store_apps.csv`). These files can be found in `list_of_apps` in our released datasets. Our `extract_datasets.sh` script should have found and copied the right files into the right locations in OVRseen's directory structure. If this script has not been run, please move `all_150_top_apps.csv`, `oculus_store_apps.csv`, and `sidequest_store_apps.csv` into `OVRseen/post-processing/`.
 
-1. Make sure you have activated your Python virtual environment.
-1. We assume you will have the data in the following directories:
-   ```text
-   ~/Downloads/PCAPs/Oculus-Free
-   ~/Downloads/PCAPs/Oculus-Paid
-   ~/Downloads/PCAPs/SideQuest
-   ```
-   1. Go to each directory above and unzip everything:
-   ```commandline
-   unzip "*.zip"
-   ```
-1. We assume you also have:
-   ```text
-   ~/Downloads/AppStoreCSVs
-   ```
-1. Run `process_pcaps.py`:
-   ```commandline
-   OVRseen $ cd OVRseen/network_traffic/post-processing/
-   OVRseen/network_traffic/post-processing $ python process_pcaps.py OVRseen/PCAPs ~/Downloads/AppStoreCSVs
-   ```
-1. When script finishes, you should have `~/Downloads/PCAPs/all-merged-with-esld-engine-privacy-developer-party.csv`.
+# Running the Post-processing Analysis
+**3)** Please run the `process_pcaps.py` script to post-process all the PCAP files collected from 140 VR apps from both app stores
+```
+OVRseen/network_traffic/post-processing $ python process_pcaps.py OVRseen/PCAPs ~/Downloads/AppStoreCSVs
+```
+When the script finishes, we should find the output file `all-merged-with-esld-engine-privacy-developer-party.csv` in `PCAPs/`. This is the main output of OVRseen's post-processing: **Sections 3.3 and 3.4** were written based on this file; **Tables 1, 2, 3** and **Figure 2** were  generated also based on this file.
+
+# Regenerating Plots and Tables
+**4)**
