@@ -1,9 +1,7 @@
 This page explains the workflow of OVRseen that leverages Polisis to extract data collection purposes from privacy policies.
 
 # Dependencies
-The dependencies for this part has been covered in the [dependencies for OVRseen's network-to-policy consistency analysis](https://github.com/UCI-Networking-Group/OVRseen/wiki/Network-to-Policy-Consistency#dependencies).
-```
-Please also run the following command to activate a Python virtual environment (with the right dependencies) before using OVRseen.
+The dependencies for this part has been covered in the [dependencies for OVRseen's network-to-policy consistency analysis](https://github.com/UCI-Networking-Group/OVRseen/wiki/Network-to-Policy-Consistency#dependencies). Please also run the following command to activate a Python virtual environment (with the right dependencies) before using OVRseen.
 ```
 OVRseen/virtualenv $ ./python3_venv.sh
 ```
