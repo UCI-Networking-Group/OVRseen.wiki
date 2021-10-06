@@ -29,7 +29,7 @@ OVRseen/network_traffic/post-processing $ cd PCAPs/SideQuest/; unzip "*.zip"; cd
 **2)** Please also copy the CSV files that contain app information from both Oculus and SideQuest app stores (i.e., `all_150_top_apps.csv`, `oculus_store_apps.csv`, and `sidequest_store_apps.csv`). These files can be found in `list_of_apps` in our released datasets. Our `extract_datasets.sh` script should have found and copied the right files into the right locations in OVRseen's directory structure. If this script has not been run, please move `all_150_top_apps.csv`, `oculus_store_apps.csv`, and `sidequest_store_apps.csv` into `OVRseen/post-processing/`.
 
 # Running the Post-processing Analysis
-**3)** Please run the `process_pcaps.py` script to post-process all the PCAP files collected from 140 VR apps from both app stores
+**3)** Please run the `process_pcaps.py` script to post-process all the PCAP files collected from 140 VR apps from both app stores.
 ```
 OVRseen/network_traffic/post-processing $ python3 process_pcaps.py PCAPs .
 ```
