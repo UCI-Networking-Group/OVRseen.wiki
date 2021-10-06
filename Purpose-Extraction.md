@@ -76,4 +76,21 @@ OVRseen/privacy_policy/purpose_extraction $ python3 process-polisis-analysis-jso
 OVRseen/privacy_policy/purpose_extraction $ python3 extract-polisis-purpose.py ext
 ```
 
-Finally, we will obtain `ext/policheck_results_w_purposes_expanded.csv`, which can also be found in `intermediate_outputs` in our released datasets. The results we reported in **Section 4.2** and **Figure 7** were obtained from this output CSV file.
+Finally, we will obtain `ext/policheck_results_w_purposes_expanded.csv`, which can also be found in `intermediate_outputs` in our released datasets. The results we reported in **Section 4.2** and **Figure 7** were obtained from this output CSV file. For convenience, our script also prints out the following statistics, which correspond to the statistics in **Section 4.2** and **Figure 7**.
+```
+all flows: 1135
+  consistent flows: 776
+    success and found purpose: 224 (expanded to 370 tuples)
+    success but no purpose: 69
+    failed: 66
+
+merger acquisition: 64
+service operation and security: 14
+legal requirement: 9
+marketing: 27
+analytics research: 70
+advertising: 119
+additional service feature: 38
+personalization customization: 12
+basic service feature: 17
+```
