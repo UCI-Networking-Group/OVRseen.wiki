@@ -135,5 +135,3 @@ OVRseen/privacy_policy/network-to-policy_consistency $ python3 make_plots.py ext
 ```
 
 The plots we showed in **Figures 4, 5, and 6** in our paper are generated as PDF files inside `ext/plots/`.
-
-https://drive.google.com/drive/u/1/folders/10JJOOVoZWemGkdfDm7O8vo0w_8XNg80f
