@@ -31,7 +31,7 @@ OVRseen/network_traffic/post-processing $ cd PCAPs/SideQuest/; unzip "*.zip"; cd
 # Running the Post-processing Analysis
 **3)** Please run the `process_pcaps.py` script to post-process all the PCAP files collected from 140 VR apps from both app stores
 ```
-OVRseen/network_traffic/post-processing $ python process_pcaps.py OVRseen/PCAPs ~/Downloads/AppStoreCSVs
+OVRseen/network_traffic/post-processing $ python3 process_pcaps.py PCAPs .
 ```
 When the script finishes, we should find the output file `all-merged-with-esld-engine-privacy-developer-party.csv` in `PCAPs/`. This is the main output of OVRseen's post-processing: **Sections 3.3 and 3.4** were written based on this file; **Tables 1, 2, 3** and **Figure 2** were  generated also based on this file.
 
