@@ -36,29 +36,29 @@ Finally, after being set up properly, we should be able to access privacy polici
 
 We will re-use `ext/` we created when performing [OVRseen's network-to-policy consistency](https://github.com/UCI-Networking-Group/OVRseen/wiki/Network-to-Policy-Consistency) part after running all the steps.
 
-**4)** Please run the following command to make a copy of `ext/` for purpose extraction.
+**1)** Please run the following command to make a copy of `ext/` for purpose extraction.
 ```
 OVRseen/privacy_policy/purpose_extraction $ cp -r ../network-to-policy_consistency/ext ./ext
 ```
 
-**5)** Please generate a list of privacy policy URLs as inputs to Polisis API. In the following command, we also assume `203.0.113.113` as the used public IP address.
+**2)** Please generate a list of privacy policy URLs as inputs to Polisis API. In the following command, we also assume `203.0.113.113` as the used public IP address.
 ```
 OVRseen/privacy_policy/purpose_extraction $ ls ext/html_policies/ | awk 'BEGIN{ print "App.Title,Privacy.Policy" }{ gsub(/\.html$/, ""); printf("%s,http://203.0.113.113/policies/%s.html\n", $1, $1); }' > url_list.csv
 ```
 
-**6)** Please run the `analyze_polisis.py` script to interact with Polisis API and save the results into `ext/polisis_output/`. Please replace `<API_KEY>` in the command line with a valid Polisis API key.
+**3)** Please run the `analyze_polisis.py` script to interact with Polisis API and save the results into `ext/polisis_output/`. Please replace `<API_KEY>` in the command line with a valid Polisis API key.
 ```
 OVRseen/privacy_policy/purpose_extraction $ python3 analyze_polisis.py ext/polisis_output/ url_list.csv <API_KEY>
 ```
 
 # Extracting Purposes
 
-To extract data collection purposes, we need to process the output from Polisis in **step 6)**. The output (i.e., `polisis_output.zip`) is also available in `intermediate_outputs` folder of our released datasets. Our `extract_datasets.sh` should find and copy the right files into the right locations in OVRseen's directory structure. If this script has not been run, please move `polisis_output.zip` into `ext/` and run the following command.
+To extract data collection purposes, we need to process the output from Polisis in **step 3)** above. The output (i.e., `polisis_output.zip`) is also available in `intermediate_outputs` folder of our released datasets. Our `extract_datasets.sh` should find and copy the right files into the right locations in OVRseen's directory structure. If this script has not been run, please move `polisis_output.zip` into `ext/` and run the following command.
 ```
 OVRseen/privacy_policy/purpose_extraction/ext $ unzip polisis_output.zip
 ```
 
-If **step 4)** above has not been done, please run the following command to make a copy of `ext/` for purpose extraction.
+If **step 1)** above has not been done, please run the following command to make a copy of `ext/` for purpose extraction.
 ```
 OVRseen/privacy_policy/purpose_extraction $ cp -r ../network-to-policy_consistency/ext ./ext
 ```
