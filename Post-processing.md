@@ -4,9 +4,10 @@ This page explains OVRseen's workflow for post-processing the network traffic co
 
 The following dependencies have been installed in the provided VM.
 - wireshark-common
+- tshark
 
 ```
-$ apt-get install wireshark-common
+$ apt-get install wireshark-common tshark
 ```
 
 Please also run the following command to activate a Python virtual environment (with the right dependencies) before using OVRseen.
