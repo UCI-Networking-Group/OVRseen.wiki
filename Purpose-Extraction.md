@@ -69,4 +69,4 @@ OVRseen/privacy_policy/purpose_extraction $ python3 process-polisis-analysis-jso
 OVRseen/privacy_policy/purpose_extraction $ python3 extract-polisis-purpose.py ext
 ```
 
-Finally, we will obtain `ext/policheck_results_w_purposes_expanded.csv`. The results we reported in **Section 4.2** and **Figure 7** were obtained from this output CSV file.
+Finally, we will obtain `ext/policheck_results_w_purposes_expanded.csv`, which can also be found in `intermediate_outputs` in our released datasets. The results we reported in **Section 4.2** and **Figure 7** were obtained from this output CSV file.
