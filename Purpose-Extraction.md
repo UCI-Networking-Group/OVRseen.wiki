@@ -55,7 +55,7 @@ OVRseen/privacy_policy/purpose_extraction $ python3 analyze_polisis.py ext/polis
 
 To extract data collection purposes, we need to process the output from Polisis in **step 6)**. The output (i.e., `polisis.zip`) is also available in `intermediate_outputs` folder of our released datasets. Our `extract_datasets.sh` should find and copy the right files into the right locations in OVRseen's directory structure. If this script has not been run, please move `polisis.zip` into `ext/` and run the following command.
 ```
-OVRseen/privacy_policy/purpose_extraction/ext $ unzip polisis.zip
+OVRseen/privacy_policy/purpose_extraction/ext $ unzip polisis_output.zip
 ```
 Then, we run the following commands to map the data flows analyzed by PoliCheck to the text segments annotated with purposes by Polisis. This process is explained in detail in **Section 4.2** in our paper.
 ```
