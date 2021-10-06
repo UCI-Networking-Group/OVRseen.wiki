@@ -57,6 +57,12 @@ To extract data collection purposes, we need to process the output from Polisis 
 ```
 OVRseen/privacy_policy/purpose_extraction/ext $ unzip polisis_output.zip
 ```
+
+If **step 4)** above has not been done, please run the following command to make a copy of `ext/` for purpose extraction.
+```
+OVRseen/privacy_policy/purpose_extraction $ cp -r ../network-to-policy_consistency/ext ./ext
+```
+
 Then, we run the following commands to map the data flows analyzed by PoliCheck to the text segments annotated with purposes by Polisis. This process is explained in detail in **Section 4.2** in our paper.
 ```
 OVRseen/privacy_policy/purpose_extraction $ python3 process-polisis-analysis-json.py ext
