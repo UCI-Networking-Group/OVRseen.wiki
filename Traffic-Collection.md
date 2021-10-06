@@ -13,6 +13,7 @@ For network traffic collection, we use the AntMonitor version for Android 10.
 Please also run the following command to activate a Python virtual environment (with the right dependencies) before using OVRseen.
 ```
 OVRseen/virtualenv $ ./python3_venv.sh
+OVRseen/virtualenv $ source python3_venv/bin/activate
 ```
 
 # Network Traffic
