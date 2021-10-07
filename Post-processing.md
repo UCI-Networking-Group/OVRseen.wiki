@@ -35,7 +35,7 @@ OVRseen/network_traffic/post-processing $ cd PCAPs/SideQuest/; unzip "*.zip"; cd
 OVRseen/network_traffic/post-processing $ gdown https://drive.google.com/uc?id=1rySec21Xx_t_x9T04KCX7W4oGUCtf3tt
 OVRseen/network_traffic/post-processing $ unzip filter_lists.zip
 ```
-Further, we welcome our OVRseen users to try other blocklists as well.
+Please read the terms, conditions, and licenses of these blocklists on their respective websites. Further, we welcome our OVRseen users to try other blocklists as well. Please put them inside `OVRseen/network_traffic/post-processing/filter_lists` and follow the formatting of the three blocklists we used.
 
 # Running the Post-processing Analysis
 **4)** Please run the `process_pcaps.py` script to post-process all the PCAP files collected from 140 VR apps from both app stores.
