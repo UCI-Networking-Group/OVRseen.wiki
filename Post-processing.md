@@ -30,8 +30,15 @@ OVRseen/network_traffic/post-processing $ cd PCAPs/SideQuest/; unzip "*.zip"; cd
 
 **2)** Please also copy the CSV files that contain app information from both Oculus and SideQuest app stores (i.e., `all_150_top_apps.csv`, `oculus_store_apps.csv`, and `sidequest_store_apps.csv`). These files can be found in `list_of_apps` in our released datasets. Our `extract_datasets.sh` script should have found and copied the right files into the right locations in OVRseen's directory structure. If this script has not been run, please move `all_150_top_apps.csv`, `oculus_store_apps.csv`, and `sidequest_store_apps.csv` into `OVRseen/post-processing/`.
 
+**3)** Due to licensing issues, we cannot put the blocklists we used in our repo (i.e., [Disconnect.me Basic Tracking List](https://s3.amazonaws.com/lists.disconnect.me/simple_tracking.txt), [Disconnect.me Tracker Protection List](https://github.com/disconnectme/disconnect-tracking-protection), and [MoaAB: Mother of All AD-BLOCKING](https://forum.xda-developers.com/t/moaab-mother-of-all-ad-blocking-blocks-adware-malware-spyware-bloatware-ransomware.1916098/)). Therefore, we host it on a Google Drive location and it can be downloaded into `OVRseen/network_traffic/post-processing/` and unzipped using the following commands.
+```
+OVRseen/network_traffic/post-processing $ gdown https://drive.google.com/uc?id=1rySec21Xx_t_x9T04KCX7W4oGUCtf3tt
+OVRseen/network_traffic/post-processing $ unzip filter_lists.zip
+```
+Further, we welcome our OVRseen users to try other blocklists as well.
+
 # Running the Post-processing Analysis
-**3)** Please run the `process_pcaps.py` script to post-process all the PCAP files collected from 140 VR apps from both app stores.
+**4)** Please run the `process_pcaps.py` script to post-process all the PCAP files collected from 140 VR apps from both app stores.
 ```
 OVRseen/network_traffic/post-processing $ python3 process_pcaps.py PCAPs .
 ```
@@ -49,7 +56,7 @@ rm -rf ../network_traffic/post-processing/PCAPs/SideQuest/
 In the provided VM, we have set up and installed the necessary dependencies to run OVRseen's post-processing scripts. However, we found that the `tshark` and `wireshark` versions that we previously used had bugs that labeled HTTP traffic as TLS traffic. This means re-running OVRseen's post-processing scripts on the provided VM will present minor discrepancies. Fortunately, we discovered that this only affected less than 5 apps. Thus, the results, claims, and conclusions we made in our paper remain.
 
 # Regenerating Data for Plots and Tables
-We provide a script we used to extract data and statistics from `all-merged-with-esld-engine-privacy-developer-party.csv` to create **Tables 1, 2, 3** and **Figure 2**. In this case, we also provide you with the CSV file `all-merged-with-esld-engine-privacy-developer-party.csv` that we extracted from our entire network traffic dataset. If the `extract_datasets.sh` script has been run, `all-merged-with-esld-engine-privacy-developer-party.csv` can be found in `OVRseen/network_traffic/post-processing/`. Please execute the following command to run the `create_data_for_tables_and_figures.py` script.
+**5)** We provide a script we used to extract data and statistics from `all-merged-with-esld-engine-privacy-developer-party.csv` to create **Tables 1, 2, 3** and **Figure 2**. In this case, we also provide you with the CSV file `all-merged-with-esld-engine-privacy-developer-party.csv` that we extracted from our entire network traffic dataset. If the `extract_datasets.sh` script has been run, `all-merged-with-esld-engine-privacy-developer-party.csv` can be found in `OVRseen/network_traffic/post-processing/`. Please execute the following command to run the `create_data_for_tables_and_figures.py` script.
 ```
 OVRseen/network_traffic/post-processing/figs_and_tables $ python3 create_data_for_tables_and_figures.py --csv_file_path ../all-merged-with-esld-engine-privacy-developer-party.csv --output_directory .
 ```
