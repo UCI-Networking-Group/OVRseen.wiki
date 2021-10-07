@@ -51,7 +51,7 @@ In the provided VM, we have set up and installed the necessary dependencies to r
 # Regenerating Data for Plots and Tables
 We provide a script we used to extract data and statistics from `all-merged-with-esld-engine-privacy-developer-party.csv` to create **Tables 1, 2, 3** and **Figure 2**. In this case, we also provide you with the CSV file `all-merged-with-esld-engine-privacy-developer-party.csv` that we extracted from our entire network traffic dataset. If the `extract_datasets.sh` script has been run, `all-merged-with-esld-engine-privacy-developer-party.csv` can be found in `OVRseen/network_traffic/post-processing/`. Please execute the following command to run the `create_data_for_tables_and_figures.py` script.
 ```
-OVRseen/network_traffic/post-processing/figs_and_tables $ python3 create_data_for_tables_and_figures.py --csv_file_path OVRseen/network_traffic/post-processing/all-merged-with-esld-engine-privacy-developer-party.csv --output_directory OVRseen/network_traffic/post-processing
+OVRseen/network_traffic/post-processing/figs_and_tables $ python3 create_data_for_tables_and_figures.py --csv_file_path ../all-merged-with-esld-engine-privacy-developer-party.csv --output_directory .
 ```
 After the script finishes, we will obtain CSV files as the output: 
 - `Table_1_NetworkTrafficDataSetSummary.csv` is comparable with **Table 1**
