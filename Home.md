@@ -24,9 +24,10 @@ We also release some [supplementary code](https://github.com/UCI-Networking-Grou
 
 ## Dependencies
 Please see OVRseen's dependencies in the respective Wiki pages for each part:
-- [Traffic collection](https://github.com/UCI-Networking-Group/OVRseen/wiki/Traffic-Collection)
-- [Post-processing](https://github.com/UCI-Networking-Group/OVRseen/wiki/Post-processing)
-- [Network-to-policy consistency](https://github.com/UCI-Networking-Group/OVRseen/wiki/Network-to-Policy-Consistency)
-- [Purpose extraction](https://github.com/UCI-Networking-Group/OVRseen/wiki/Purpose-Extraction)
+- [Traffic collection](https://github.com/UCI-Networking-Group/OVRseen/wiki/Traffic-Collection#dependencies)
+- [Post-processing](https://github.com/UCI-Networking-Group/OVRseen/wiki/Post-processing#dependencies)
+- [Network-to-policy consistency](https://github.com/UCI-Networking-Group/OVRseen/wiki/Network-to-Policy-Consistency#dependencies)
+- [Purpose extraction](https://github.com/UCI-Networking-Group/OVRseen/wiki/Purpose-Extraction#dependencies)
+- [App Corpus](https://github.com/UCI-Networking-Group/OVRseen/wiki/App-Corpus#dependencies)
 
 These dependencies have been taken care of in the provided Ubuntu 20.04.3 LTS virtual machine (VM).
