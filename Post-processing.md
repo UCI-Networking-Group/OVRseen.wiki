@@ -48,7 +48,7 @@ rm -rf ../network_traffic/post-processing/PCAPs/SideQuest/
 
 This is the main output of OVRseen's post-processing: **Sections 3.3 and 3.4** were written based on this file; **Tables 1, 2, 3** and **Figure 2** were  generated also based on this file.
 
-# Regenerating Plots and Tables
+# Regenerating Data for Plots and Tables
 We provide a script to generate data used for our Tables and Figures for our paper in Section 3. Note that you may be see some discrepancy in the order of rows in the data when there is a tie in the values. For example, when comparing `Figure_2a.csv` and Figure 2 in the paper, mixpanel.com is last but there may be other eSLDs that could have been in the figure due to having the same number of Apps that contact it.
 
 1. Call our script `create_data_for_tables_and_figures.py`
