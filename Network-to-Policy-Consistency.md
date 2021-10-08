@@ -24,7 +24,7 @@ OVRseen/privacy_policy/network-to-policy_consistency $ mkdir ext/
 
 **2)** Please download the NLP model of PoliCheck using the command below. Next, we extract the `tar.gz` file into `ext/`. For convenience, we provide the exact copy of the same [NLP model provided by the original PoliCheck](https://github.com/benandow/PrivacyPolicyAnalysis).
 ```
-OVRseen/privacy_policy/network-to-policy_consistency $ gdown https://drive.google.com/uc?id=1lsO0u8IVZ0aT0dwosQ6yEZG7wph3MGzH
+OVRseen/privacy_policy/network-to-policy_consistency $ gdown https://drive.google.com/uc?id=13xqH2WXGHnSCYlEtDMPgoaMWv82_9bfH
 OVRseen/privacy_policy/network-to-policy_consistency $ tar xvf NlpFinalModel.tar.gz -C ext/
 ```
 
