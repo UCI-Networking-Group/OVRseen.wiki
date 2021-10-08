@@ -35,17 +35,17 @@ OVRseen/privacy_policy/network-to-policy_consistency $ cp ontology/*.{gml,yml} e
 ```
 These data and entity ontology files contain the structures that correspond to **Figure 3** and **Section 4.1.2** in our paper.
 
-**4)** Please find `privacy_policies.zip` in our released datasets. Our `extract_datasets.sh` should find and copy the right files into the right locations in OVRseen's directory structure. If this script has not been run, please copy `privacy_policies.zip` into `network-to-policy_consistency`. The following commands will unzip it and run `process_zipped_policies.py` to extract and copy the HTML files of privacy policies into `html_policies`.
+**4)** Please find `privacy_policies.zip` in [our datasets](https://athinagroup.eng.uci.edu/projects/ovrseen/ovrseen-datasets/). Our `extract_datasets.sh` should find and copy the right files into the right locations in OVRseen's directory structure. If this script has not been run, please copy `privacy_policies.zip` into `network-to-policy_consistency`. The following commands will unzip it and run `process_zipped_policies.py` to extract and copy the HTML files of privacy policies into `html_policies`.
 ```
 OVRseen/privacy_policy/network-to-policy_consistency $ unzip privacy_policies.zip
 OVRseen/privacy_policy/network-to-policy_consistency $ python3 process_zipped_policies.py privacy_policies ext/html_policies
 ```
 
-**5)** Please generate `policheck_flows.csv` (i.e., the input CSV file that contains data flow tuples) from the `all-merged-with-esld-engine-privacy-developer-party.csv` file obtained from the [OVRseen's post-processing](https://github.com/UCI-Networking-Group/OVRseen/wiki/Post-processing) step. `all-merged-with-esld-engine-privacy-developer-party.csv` is also available, for convenience, in `intermediate_outputs` folder of our released datasets.
+**5)** Please generate `policheck_flows.csv` (i.e., the input CSV file that contains data flow tuples) from the `all-merged-with-esld-engine-privacy-developer-party.csv` file obtained from the [OVRseen's post-processing](https://github.com/UCI-Networking-Group/OVRseen/wiki/Post-processing) step. `all-merged-with-esld-engine-privacy-developer-party.csv` is also available, for convenience, in `intermediate_outputs` folder of [our datasets](https://athinagroup.eng.uci.edu/projects/ovrseen/ovrseen-datasets/).
 ```
 OVRseen/privacy_policy/network-to-policy_consistency $ python3 preprocess_policheck_flows.py all-merged-with-esld-engine-privacy-developer-party.csv ext/data/policheck_flows.csv
 ```
-This `policheck_flows.csv` can also be found in `intermediate_outputs` of our released datasets.
+This `policheck_flows.csv` can also be found in `intermediate_outputs` of [our datasets](https://athinagroup.eng.uci.edu/projects/ovrseen/ovrseen-datasets/).
 
 After above steps, the `ext/` folder should look like this:
 ```
@@ -68,7 +68,7 @@ ext
 ## Preparing PoliCheck
 The following steps prepares PoliCheck before we perform the actual steps for network-to-policy consistency analysis.
 
-**6)** Please run PoliCheck's HTML pre-processor to generate the plain texts for privacy policies. These plain texts can also be found in `intermediate_outputs` of our released datasets.
+**6)** Please run PoliCheck's HTML pre-processor to generate the plain texts for privacy policies. These plain texts can also be found in `intermediate_outputs` of [our datasets](https://athinagroup.eng.uci.edu/projects/ovrseen/ovrseen-datasets/).
 ```
 OVRseen/privacy_policy/network-to-policy_consistency $ python3 Preprocessor.py -i ext/html_policies -o ext/plaintext_policies
 ```
@@ -126,7 +126,7 @@ OVRseen/privacy_policy/network-to-policy_consistency $ python3 DisclosureClassif
 
 The output is in `ext2/policheck_results.csv`. This output file contains the network-to-policy consistency analysis result when including the Oculus privacy policy (and Unity privacy policy for Unity apps) by default.
 
-**Section 4.1.3 in our paper** were written based on the statistics reported in `ext/policheck_results.csv` and `ext2/policheck_results.csv`. These two output CSV files can also be found in `intermediate_outputs` of our released datasets.
+**Section 4.1.3 in our paper** were written based on the statistics reported in `ext/policheck_results.csv` and `ext2/policheck_results.csv`. These two output CSV files can also be found in `intermediate_outputs` of [our datasets](https://athinagroup.eng.uci.edu/projects/ovrseen/ovrseen-datasets/).
 
 # Generating Plots
 
