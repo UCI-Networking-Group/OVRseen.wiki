@@ -62,7 +62,7 @@ OVRseen/network_traffic_analysis/traffic_collection/apk_processing $ sudo adb st
 OVRseen/network_traffic_analysis/traffic_collection/apk_processing $ python3 apk_download_utility.py InstalledAPKs --apk_dir APKs
 ```
 
-**8)** Install the apps to test on the Quest 2 device. Please refer to our lists of top apps on Oculus and SideQuest stores in our dataset.
+**8)** Install the apps to test on the Quest 2 device. Please refer to our lists of top apps on Oculus and SideQuest stores in [our datasets](https://athinagroup.eng.uci.edu/projects/ovrseen/ovrseen-datasets/).
 
 **9)** Re-run the script `apk_download_utility.py` to download the APKs of the newly installed apps. The APK files will be downloaded and stored in the `APKs` folder.
 ```
