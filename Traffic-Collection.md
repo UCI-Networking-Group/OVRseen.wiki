@@ -69,7 +69,7 @@ After downloading the APKs, this script will also generate a CSV file that conta
 ## App Experiment
 **10)** Please take an app to test from the list of downloaded APKs in **step 7)**. Then, please run the script `frida_automate.sh` to repackage and reinstall the app's APK: this script is adapted from [appmon](https://github.com/dpnishant/appmon). For example, the following command is going to run the script for Beat Saber - Demo app. We can download the sample APK for this app (i.e., `com.beatgames.beatsaber.demo.apk`) and put it inside the `APKs` folder by executing the following commands. This APK can be easily obtained by installing Beat Saber - Demo app, a free app on Oculus, and executing the command `adb pull`.
 ```
-OVRseen/network_traffic_analysis/traffic_collection/apk_processing $ gdown https://drive.google.com/uc?id=1tH7wrLn6XmIdztvcO5SZS1TyWY6jrZUl
+OVRseen/network_traffic_analysis/traffic_collection/apk_processing $ gdown https://drive.google.com/uc?id=1m4mkSLFi7sBG9_mxZz57rD8XtXwJo775
 OVRseen/network_traffic_analysis/traffic_collection/apk_processing $ mkdir -p APKs; mv com.beatgames.beatsaber.demo.apk APKs
 ```
 For every app's APK we repackage, we have to execute the following command (the following example is given for `com.beatgames.beatsaber.demo.apk`).
