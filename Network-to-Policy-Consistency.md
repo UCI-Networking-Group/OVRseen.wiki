@@ -22,8 +22,9 @@ OVRseen/virtualenv $ source python3_venv/bin/activate
 OVRseen/privacy_policy/network-to-policy_consistency $ mkdir ext/
 ```
 
-**2)** Please obtain the NLP model of PoliCheck from [our datasets](https://athinagroup.eng.uci.edu/projects/ovrseen/ovrseen-datasets/). For convenience, we provide the exact copy of the same [NLP model provided by the original PoliCheck](https://github.com/benandow/PrivacyPolicyAnalysis). Our `extract_datasets.sh` should find and copy the right files into the right locations in OVRseen's directory structure. If this script has not been run, please place it inside `OVRseen/privacy_policy/network-to-policy_consistency`. Next, we extract the `tar.gz` file into `ext/`. 
+**2)** Please download the NLP model of PoliCheck. For convenience, we provide the exact copy of the same [NLP model provided by the original PoliCheck](https://github.com/benandow/PrivacyPolicyAnalysis). Next, we extract the `tar.gz` file into `ext/`. 
 ```
+OVRseen/privacy_policy/network-to-policy_consistency $ gdown https://drive.google.com/uc?id=13xqH2WXGHnSCYlEtDMPgoaMWv82_9bfH
 OVRseen/privacy_policy/network-to-policy_consistency $ tar xvf NlpFinalModel.tar.gz -C ext/
 ```
 
