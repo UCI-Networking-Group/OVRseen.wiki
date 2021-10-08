@@ -78,18 +78,18 @@ OVRseen/network_traffic_analysis/traffic_collection/apk_processing $ ./frida_aut
 ```
 This script will also generate a CSV called `apps-under-test.csv` (if there has not been one), and insert the package name that is under test along with information whether it was built using Unity, Unreal, or other architectures.
 
-**11)** Please **disconnect your USB** now for testing of the app. Turn on traffic collection switch on the running AntMonitor.  
+**11)** Please **disconnect your USB** now and turn on traffic collection switch on the running AntMonitor.  
 
-**12)** Please run the app that is going to be tested; the screen will go dark and sometimes there are pop-up windows asking for permissions (please make sure that we select all options that make the app launch).
+**12)** Please run the app that is going to be tested; the screen will go dark and sometimes there are pop-up windows asking for permissions (please make sure that we select all options necessary to make the app launch).
 
 **13)** When the screen is dark and nothing else is happening, please run `Frida` client to bypass SSL pinnings by running the script `bypass_all_ssl_pinnings.sh`.
 ```
 OVRseen/network_traffic_analysis/traffic_collection/cert_validation_bypass $ ./bypass_all_ssl_pinnings.sh -l unity_so_files -a ../apk_processing/APKs/
 ```
 
-**14)** Please play around with the app (in our experiments we conducted this for around 7 minutes per app) as AntMonitor is collecting network traffic. Methodically, one can test the different menu options: (1) settings, and (2) gameplay (please attempt to try 2-3 different gameplays when possible).
+**14)** Please experiment with the app (in our experiments we conducted this for around 7 minutes per app) as AntMonitor is collecting network traffic. Methodically, one can test the different menu options: (1) settings, and (2) gameplay (please attempt to try 2-3 different gameplays when possible).
 
-**15)** At this point, we can stop the app, press the Oculus button (the one with the Oculus logo) on the controller, and click on `Quit` on the screen.
+**15)** At this point, we can stop the app, press the Oculus button (the one with the Oculus logo) on the controller, and click on the `Quit` button on the screen.
 
 **16)** Please turn off traffic collection on AntMonitor by clicking on the switch.
 
@@ -98,4 +98,4 @@ OVRseen/network_traffic_analysis/traffic_collection/cert_validation_bypass $ ./b
 OVRseen/network_traffic_analysis/traffic_collection/cert_validation_bypass $ ./get_pcaps.sh -d pcaps
 ```
 
-**18)** We repeat from **step 10)** for the next app's APK, or **step 7)** if we need to download another set of APKs (the Oculus device's memory might not be enough to hold 100 apps, but this has not been tried).
+**18)** We repeat from **step 10)** for the next app's APK, or **step 7)** if we need to download another set of APKs (the Quest 2 device's memory might not be enough to hold 100 apps, but this has not been tried).
