@@ -60,23 +60,23 @@ OVRseen/privacy_policy/purpose_extraction $ python3 analyze_polisis.py ext/polis
 
 # Extracting Purposes
 
-To extract data collection purposes, we need to process the output from Polisis in **step 3)** above. The output (i.e., `polisis_output.zip`) is also available in `intermediate_outputs` folder of our released datasets. Our `extract_datasets.sh` should have found and copied the right files into the right locations in OVRseen's directory structure. If this script has not been run, please move `polisis_output.zip` into `ext/` and run the following command.
+**4)** To extract data collection purposes, we need to process the output from Polisis in **step 3)** above. The output (i.e., `polisis_output.zip`) is also available in `intermediate_outputs` folder of [our datasets](https://athinagroup.eng.uci.edu/projects/ovrseen/ovrseen-datasets/). Our `extract_datasets.sh` should have found and copied the right files into the right locations in OVRseen's directory structure. If this script has not been run, please move `polisis_output.zip` into `ext/` and run the following command.
 ```
 OVRseen/privacy_policy/purpose_extraction/ext $ unzip polisis_output.zip
 ```
 
-If **step 1)** above has not been done, please run the following command to make a copy of `ext/` for purpose extraction.
+**5)** If **step 1)** above has not been done, please run the following command to make a copy of `ext/` for purpose extraction.
 ```
 OVRseen/privacy_policy/purpose_extraction $ cp -r ../network-to-policy_consistency/ext ./ext
 ```
 
-Then, we run the following commands to map the data flows analyzed by PoliCheck to the text segments annotated with purposes by Polisis. This process is explained in detail in **Section 4.2** in our paper.
+**6)** Then, we run the following commands to map the data flows analyzed by PoliCheck to the text segments annotated with purposes by Polisis. This process is explained in detail in **Section 4.2** in our paper.
 ```
 OVRseen/privacy_policy/purpose_extraction $ python3 process-polisis-analysis-json.py ext
 OVRseen/privacy_policy/purpose_extraction $ python3 extract-polisis-purpose.py ext
 ```
 
-Finally, we will obtain `ext/policheck_results_w_purposes_expanded.csv`, which can also be found in `intermediate_outputs` in our released datasets. The results we reported in **Section 4.2** and **Figure 7** were obtained from this output CSV file. For convenience, our script also prints out the following statistics, which correspond to the statistics in **Section 4.2** and **Figure 7**.
+Finally, we will obtain `ext/policheck_results_w_purposes_expanded.csv`, which can also be found in `intermediate_outputs` in [our datasets](https://athinagroup.eng.uci.edu/projects/ovrseen/ovrseen-datasets/). The results we reported in **Section 4.2** and **Figure 7** were obtained from this output CSV file. For convenience, our script also prints out the following statistics, which correspond to the statistics in **Section 4.2** and **Figure 7**.
 ```
 all flows: 1135
   consistent flows: 776
