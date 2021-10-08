@@ -39,6 +39,9 @@ server {
 ```
 Finally, after being set up properly, we should be able to access privacy policies through `http://203.0.113.113/ovrseen/privacy-policies/`.
 
+## Note
+Unfortunately, the Polisis authors mentioned that they had to discontinue their privacy policy analysis online service as of September 2021 due to some technical issue.
+
 ## Running the Analysis through Polisis API
 
 We will re-use `ext/` we created when performing [OVRseen's network-to-policy consistency](https://github.com/UCI-Networking-Group/OVRseen/wiki/Network-to-Policy-Consistency) part after running all the steps.
