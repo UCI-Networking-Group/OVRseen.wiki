@@ -48,7 +48,7 @@ OVRseen/privacy_policy/network-to-policy_consistency $ python3 process_zipped_po
 ```
 OVRseen/privacy_policy/network-to-policy_consistency $ python3 preprocess_policheck_flows.py all-merged-with-esld-engine-privacy-developer-party.csv ext/data/policheck_flows.csv
 ```
-This `policheck_flows.csv` can also be found in `intermediate_outputs` of [our datasets](https://athinagroup.eng.uci.edu/projects/ovrseen/ovrseen-datasets/).
+Please ignore any warning messages. This `policheck_flows.csv` can also be found in `intermediate_outputs` of [our datasets](https://athinagroup.eng.uci.edu/projects/ovrseen/ovrseen-datasets/).
 
 After above steps, the `ext/` folder should look like this:
 ```
