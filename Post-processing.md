@@ -30,7 +30,12 @@ OVRseen/network_traffic/post-processing $ cd PCAPs/SideQuest/; unzip "*.zip"; cd
 
 **2)** Please also copy the CSV files that contain app information from both Oculus and SideQuest app stores (i.e., `all_150_top_apps.csv`, `oculus_store_apps.csv`, and `sidequest_store_apps.csv`). These files can be found in `list_of_apps` in [our datasets](https://athinagroup.eng.uci.edu/projects/ovrseen/ovrseen-datasets/). Our `extract_datasets.sh` script should have found and copied the right files into the right locations in OVRseen's directory structure. If this script has not been run, please move `all_150_top_apps.csv`, `oculus_store_apps.csv`, and `sidequest_store_apps.csv` into `OVRseen/post-processing/`.
 
-**3)** OVRseen users can use the samples of blocklists we previously used (i.e., [Disconnect.me Basic Tracking List](https://s3.amazonaws.com/lists.disconnect.me/simple_tracking.txt), [Disconnect.me Tracker Protection List](https://github.com/disconnectme/disconnect-tracking-protection), and [MoaAB: Mother of All AD-BLOCKING](https://forum.xda-developers.com/t/moaab-mother-of-all-ad-blocking-blocks-adware-malware-spyware-bloatware-ransomware.1916098/)). Please download them using the following command and unzip them into `OVRseen/network_traffic/post-processing/filter_lists`
+**3)** OVRseen users can use the samples of blocklists we previously used:
+- [Disconnect.me Basic Tracking List](https://s3.amazonaws.com/lists.disconnect.me/simple_tracking.txt),
+- [Disconnect.me Tracker Protection List](https://github.com/disconnectme/disconnect-tracking-protection), and 
+- [MoaAB: Mother of All AD-BLOCKING](https://forum.xda-developers.com/t/moaab-mother-of-all-ad-blocking-blocks-adware-malware-spyware-bloatware-ransomware.1916098/) (credits to [BSDgeek_Jake](https://forum.xda-developers.com/m/bsdgeek_jake.4877037/)). 
+
+Please download them using the following command and unzip them into `OVRseen/network_traffic/post-processing/filter_lists`
 ```
 OVRseen/network_traffic/post-processing $ gdown https://drive.google.com/uc?id=1rySec21Xx_t_x9T04KCX7W4oGUCtf3tt
 OVRseen/network_traffic/post-processing $ unzip filter_lists.zip
