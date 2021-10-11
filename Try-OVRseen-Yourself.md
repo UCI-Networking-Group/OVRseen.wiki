@@ -1,7 +1,7 @@
 OVRseen is a system/framework with many parts. Thus, it can take too much time to run the entire OVRseen's workflow, e.g., collecting network traffic from hundreds of apps may take days/weeks. Here, we provide instructions to run and demonstrate OVRseen's workflow quickly. Performing all the below steps may take only a few hours.
 
 ## Network Traffic
-The entire workflow of OVRseen's network traffic part requires a real Oculus Quest 2 device that is connected to a local machine. We have also tested the [complete traffic collection workflow](https://github.com/UCI-Networking-Group/OVRseen/wiki/Traffic-Collection) using a Quest 2 device that is connected to a local machine that is running the provided VM (**Ubuntu 20.04.3 LTS**).
+The entire workflow of OVRseen's network traffic part requires a real Oculus Quest 2 device that is connected to a local machine. We have also tested the [complete traffic collection workflow](https://github.com/UCI-Networking-Group/OVRseen/wiki/Traffic-Collection) using a Quest 2 device that is connected to a local machine that is running the provided VM.
 
 ### Traffic Collection
 When a Quest 2 device is not available, we cannot perform the entire [traffic collection flow](https://github.com/UCI-Networking-Group/OVRseen/wiki/Traffic-Collection). On the other hand, it took our team days/weeks to collect network traffic for 140 VR apps. Thus, this would be impractical for OVRseen's quick demo.
