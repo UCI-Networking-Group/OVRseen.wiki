@@ -35,7 +35,7 @@ OVRseen/privacy_policy/network-to-policy_consistency $ cp ontology/*.{gml,yml} e
 ```
 These data and entity ontology files contain the structures that correspond to **Figure 3** and **Section 4.1.2** in our paper.
 
-**4)** Please find `privacy_policies.zip` in [our datasets](https://athinagroup.eng.uci.edu/projects/ovrseen/ovrseen-datasets/). Our `extract_datasets.sh` should find and copy the right files into the right locations in OVRseen's directory structure. If this script has not been run, please copy `privacy_policies.zip` into `network-to-policy_consistency` and run the following command to unzip it.
+**4)** Please find `privacy_policies.zip` in [our datasets](https://athinagroup.eng.uci.edu/projects/ovrseen/ovrseen-datasets/). Our [`extract_datasets.sh` should find and copy the right files into the right locations in OVRseen's directory structure](https://github.com/UCI-Networking-Group/OVRseen#our-datasets). If this script has not been run, please copy `privacy_policies.zip` into `network-to-policy_consistency` and run the following command to unzip it.
 ```
 OVRseen/privacy_policy/network-to-policy_consistency $ unzip privacy_policies.zip
 ```
@@ -44,7 +44,7 @@ If the privacy policies have been moved and extracted, we then run `process_zipp
 OVRseen/privacy_policy/network-to-policy_consistency $ python3 process_zipped_policies.py privacy_policies ext/html_policies
 ```
 
-**5)** Please generate `policheck_flows.csv` (i.e., the input CSV file that contains data flow tuples) from the `all-merged-with-esld-engine-privacy-developer-party.csv` file obtained from the [OVRseen's post-processing](https://github.com/UCI-Networking-Group/OVRseen/wiki/Post-processing#running-the-post-processing-analysis) step. `all-merged-with-esld-engine-privacy-developer-party.csv` is also available, for convenience, in `intermediate_outputs` folder of [our datasets](https://athinagroup.eng.uci.edu/projects/ovrseen/ovrseen-datasets/).
+**5)** Please generate `policheck_flows.csv` (i.e., the input CSV file that contains data flow tuples) from the `all-merged-with-esld-engine-privacy-developer-party.csv` file obtained from the [OVRseen's post-processing](https://github.com/UCI-Networking-Group/OVRseen/wiki/Post-processing#running-the-post-processing-analysis) step. `all-merged-with-esld-engine-privacy-developer-party.csv` is also available, for convenience, in `intermediate_outputs` folder of [our datasets](https://athinagroup.eng.uci.edu/projects/ovrseen/ovrseen-datasets/).  Our [`extract_datasets.sh` should find and copy the right files into the right locations in OVRseen's directory structure](https://github.com/UCI-Networking-Group/OVRseen#our-datasets). If this script has not been run, please copy the file into `network-to-policy_consistency`.
 ```
 OVRseen/privacy_policy/network-to-policy_consistency $ python3 preprocess_policheck_flows.py all-merged-with-esld-engine-privacy-developer-party.csv ext/data/policheck_flows.csv
 ```
