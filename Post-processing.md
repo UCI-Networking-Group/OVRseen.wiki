@@ -20,12 +20,12 @@ OVRseen/virtualenv $ source python3_venv/bin/activate
 # Setup
 We can use OVRseen to post-process network traffic from new data collection of other VR apps. However, the following steps assume that we use [our datasets](https://athinagroup.eng.uci.edu/projects/ovrseen/ovrseen-datasets/).
 
-**1)** Please copy the PCAP files from `pcaps` (i.e., `PCAPs.zip`) in [our datasets](https://athinagroup.eng.uci.edu/projects/ovrseen/ovrseen-datasets/). Our [`extract_datasets.sh` script should have found and copied the right files into the right locations in OVRseen's directory structure](https://github.com/UCI-Networking-Group/OVRseen#our-datasets). If this script has not been run, please move `PCAPs.zip` into `post-processing/` and run the following commands to unzip all the PCAP files.
+**1)** Please copy the PCAP files from `pcaps` (i.e., `PCAPs.zip`) in [our datasets](https://athinagroup.eng.uci.edu/projects/ovrseen/ovrseen-datasets/). Our [`extract_datasets.sh` script should have found and copied the right files into the right locations in OVRseen's directory structure](https://github.com/UCI-Networking-Group/OVRseen#our-datasets). If this script has not been run, please move `PCAPs.zip` into `post-processing/` and unzip it. Currently, the [`extract_datasets.sh` script](https://github.com/UCI-Networking-Group/OVRseen/blob/main/supplementary_code/extract_datasets.sh) only copies and unzips the PCAP files for `Oculus-Paid`. Thus, we have the same recommendation if one has to manually copy `PCAPs.zip` into `post-processing/`.
 ```
 OVRseen/network_traffic/post-processing $ unzip PCAPs.zip
-OVRseen/network_traffic/post-processing $ cd PCAPs/Oculus-Free/; unzip "*.zip"; cd ../../
 OVRseen/network_traffic/post-processing $ cd PCAPs/Oculus-Paid/; unzip "*.zip"; cd ../../
-OVRseen/network_traffic/post-processing $ cd PCAPs/SideQuest/; unzip "*.zip"; cd ../../
+OVRseen/network_traffic/post-processing $ rm -rf PCAPs/Oculus-Free
+OVRseen/network_traffic/post-processing $ rm -rf PCAPs/SideQuest
 ```
 
 **2)** Please also copy the CSV files that contain app information from both Oculus and SideQuest app stores (i.e., `all_150_top_apps.csv`, `oculus_store_apps.csv`, and `sidequest_store_apps.csv`). These files can be found in `list_of_apps` in [our datasets](https://athinagroup.eng.uci.edu/projects/ovrseen/ovrseen-datasets/). Our [`extract_datasets.sh` script should have found and copied the right files into the right locations in OVRseen's directory structure](https://github.com/UCI-Networking-Group/OVRseen#our-datasets). If this script has not been run, please move `all_150_top_apps.csv`, `oculus_store_apps.csv`, and `sidequest_store_apps.csv` into `OVRseen/post-processing/`.
@@ -43,7 +43,7 @@ OVRseen/network_traffic/post-processing $ unzip filter_lists.zip
 Further, we welcome our OVRseen users to try other blocklists as well. Please follow the formatting of the three blocklists we used and put the new blocklists inside `OVRseen/network_traffic/post-processing/filter_lists`.
 
 # Running the Post-processing Analysis
-**4)** Please run the `process_pcaps.py` script to post-process all the PCAP files collected from 140 VR apps from both app stores.
+**4)** Please run the `process_pcaps.py` script to post-process the PCAP files.
 ```
 OVRseen/network_traffic/post-processing $ python3 process_pcaps.py PCAPs .
 ```
@@ -72,4 +72,4 @@ After the script finishes, we will obtain CSV files as the output in `figs_and_t
 - `Figure_2a.csv` is comparable with **Figure 2a**.
 - `Figure_2b.csv` is comparable with **Figure 2b**.
 
-Please note that you may be see some discrepancy in the order of rows in the data when there is a tie in the values. For example, when comparing `Figure_2a.csv` and **Figure 2** in the paper, _mixpanel.com_ is last but there may be other eSLDs that could have been in the figure due to having the same number of apps that contact it. In `Table_1_NetworkTrafficDataSetSummary.csv`, there is also a discrepancy in the number of apps for the SideQuest app store: we put 48 apps in **Table 1** the paper because one app belongs to both Oculus and SideQuest app stores (it is only counted once by this script) and another one did not generate any traffic (no TCP flows were extracted by OVRseen for this app).
+Please note that you may be see some discrepancy in the order of rows in the data when there is a tie in the values. For example, when comparing `Figure_2a.csv` and **Figure 2** in the paper, _mixpanel.com_ is last but there may be other eSLDs that could have been in the figure due to having the same number of apps that contact it. In `Table_1_NetworkTrafficDataSetSummary.csv`, there is also a discrepancy in the number of apps for the SideQuest app store: 48 apps in **Table 1** in our paper vs. 46 apps in `Table_1_NetworkTrafficDataSetSummary.csv`. The discrepancy of 2 apps originates from one app that belongs to both Oculus and SideQuest app stores (it is only counted once by this script) and another one that did not generate any traffic (no TCP flows were extracted by OVRseen for this app and, thus, no traffic from this app is present in `all-merged-with-esld-engine-privacy-developer-party.csv`).
