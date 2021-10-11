@@ -41,7 +41,7 @@ This zipped file only contains Unity library files up to the time of our experim
 ## Wireless Testing
 We can use the USB-C cable to do the testing. However, if we want to perform a wireless testing, we need to perform the following steps first.
 
-**4)** Please connect the USB-C cable to the device. Find the IP address of the device through `adb shell`. Take note of the IP address from the `wlan0` entry.
+**4)** Please connect the USB-C cable to the device and find the IP address of the device through `adb shell`. Then, we take note of the IP address from the `wlan0` entry.
 ```
 $ adb shell "ip addr show"
 ```
