@@ -20,8 +20,8 @@ The individual Wiki pages explain how to run each part of OVRseen in detail. Ple
 Please visit the page [Try OVRseen Yourself](https://github.com/UCI-Networking-Group/OVRseen/wiki/Try-OVRseen-Yourself) to quickly run and see OVRseen in action.
 
 ## Supplementary Code
-We also release some [supplementary code](https://github.com/UCI-Networking-Group/OVRseen/wiki/Traffic-Collection#app-corpus). We wrote scripts that use [Selenium](https://selenium-python.readthedocs.io/getting-started.html) and [ChromeDriver](https://sites.google.com/a/chromium.org/chromedriver/downloads) to crawl the app stores. Please look into `OVRseen/supplementary_code` and [this Wiki page about our app corpus](https://github.com/UCI-Networking-Group/OVRseen/wiki/App-Corpus). This crawler corresponds to the description of app stores and app selection in **Section 2** in our paper.
-We also wrote a simple script to unzip and copy the necessary files from [our datasets](https://athinagroup.eng.uci.edu/projects/ovrseen/ovrseen-datasets/) into their respective folders (please see the README of this repository).
+We also release some [supplementary code](https://github.com/UCI-Networking-Group/OVRseen/wiki/Traffic-Collection#app-corpus). We wrote scripts that use [Selenium](https://selenium-python.readthedocs.io/getting-started.html) and [ChromeDriver](https://sites.google.com/a/chromium.org/chromedriver/downloads) to crawl the app stores. Please look into `OVRseen/supplementary_code` and [this Wiki page about our app corpus](https://github.com/UCI-Networking-Group/OVRseen/wiki/App-Corpus). This corresponds to the description of app stores and app selection in **Section 2** in our paper.
+We also wrote a simple script to unzip and copy the necessary files from [our datasets](https://athinagroup.eng.uci.edu/projects/ovrseen/ovrseen-datasets/) into their respective folders (please see the [Our Datasets section of the README of this repository](https://github.com/UCI-Networking-Group/OVRseen#our-datasets)).
 
 ## Dependencies
 Please see OVRseen's dependencies in the respective Wiki pages for each part:
