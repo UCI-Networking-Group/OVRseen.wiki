@@ -10,7 +10,7 @@ The above figure is the overview of OVRseen (please see **Figure 1** in our pape
 
 ## Privacy Policy
 * [**Network-to-policy consistency:**](https://github.com/UCI-Networking-Group/OVRseen/wiki/Network-to-Policy-Consistency) **(4)** we build VR-specific data and entity ontologies, informed both by network
-traffic and privacy policy text; and **(5)** we extract collection statements _(app, data type, entity)_ from the privacy policy; **(6)** using our improved PoliCheck, we map each data flow to a collection statement, and we perform
+traffic and privacy policy text; and **(5)** we extract collection statements _<app, data type, entity>_ from the privacy policy; **(6)** using our improved PoliCheck, we map each data flow to a collection statement, and we perform
 network-to-policy consistency analysis.
 * [**Purpose extraction:**](https://github.com/UCI-Networking-Group/OVRseen/wiki/Purpose-Extraction) **(7)** we translate the sentence containing the collection statement into a text
 segment that Polisis can use to extract the data collection purpose.
