@@ -35,7 +35,7 @@ OVRseen/network_traffic/post-processing $ cd PCAPs/SideQuest/; unzip "*.zip"; cd
 - [Disconnect.me Tracker Protection List](https://github.com/disconnectme/disconnect-tracking-protection), and 
 - [MoaAB: Mother of All AD-BLOCKING](https://forum.xda-developers.com/t/moaab-mother-of-all-ad-blocking-blocks-adware-malware-spyware-bloatware-ransomware.1916098/) (credits to [BSDgeek_Jake](https://forum.xda-developers.com/m/bsdgeek_jake.4877037/)). 
 
-Please download them using the following command and unzip them into `OVRseen/network_traffic/post-processing/filter_lists`
+For convenience, we provide the copies of these blocklists. Please download them using the following command and unzip them into `OVRseen/network_traffic/post-processing/filter_lists`.
 ```
 OVRseen/network_traffic/post-processing $ gdown https://drive.google.com/uc?id=1rySec21Xx_t_x9T04KCX7W4oGUCtf3tt
 OVRseen/network_traffic/post-processing $ unzip filter_lists.zip
