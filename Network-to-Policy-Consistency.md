@@ -81,7 +81,7 @@ OVRseen/privacy_policy/network-to-policy_consistency $ python3 Preprocessor.py -
 OVRseen/privacy_policy/network-to-policy_consistency $ awk -F, 'NR > 1 { print $1 }' ext/data/policheck_flows.csv | sort -u | xargs -i touch ext/plaintext_policies/{}.txt
 ```
 
-**8)** Please run PoliCheck's NLP pattern extraction code. This step can take tens of minutes.
+**8)** Please run PoliCheck's NLP pattern extraction code.
 ```
 OVRseen/privacy_policy/network-to-policy_consistency $ python3 PatternExtractionNotebook.py ext/
 ```
