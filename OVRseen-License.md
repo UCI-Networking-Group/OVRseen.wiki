@@ -4,6 +4,10 @@ OVRseen is dual-licensed under the [MIT License](https://opensource.org/licenses
 
 The following parts of OVRseen are covered by GPLv3:
 
+- `network_traffic/post-processing/pii_helper.py`
+- `network_traffic/post-processing/json_keys.py`
+- `network_traffic/post-processing/extract_from_tshark.py`
+- `network_traffic/post-processing/utils/utils.py`
 - `privacy_policy/network-to-policy_consistency/Preprocessor.py`
 - `privacy_policy/network-to-policy_consistency/lib/UnicodeNormalizer.py`
 - `privacy_policy/purpose_extraction/process-polisis-analysis-json.py`
