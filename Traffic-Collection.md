@@ -57,7 +57,7 @@ $ adb connect <ip-address-from-step-4-above>:5555
 
 
 ## App Downloading
-**7)** Please run the script `apk_download_utility.py`. The following command will generate the `InstalledAPKs` that will contain the list of apps already installed on the device. The script is going to use this list (if it can find one) as a baseline to download any other app that is not on the list. After plugging in your Oculus Quest 2 device, if you are using our VM, please connect the device by selecting `Quest 2` as a connected USB device. Then, we have to start the adb server using the `sudo` command and from the Quest 2 device, we have to allow the connection as well by confirming through the appearing pop-up window.
+**7)** Please run the script `apk_download_utility.py`. The following command will generate the `InstalledAPKs` that will contain the list of apps already installed on the device. The script is going to use this list (if it can find one) as a baseline to download any other app that is not on the list. After plugging in your Oculus Quest 2 device, if you are using our VM, please connect the device by selecting `Quest 2` as a connected USB device. Then, we have to start the adb server using the `sudo` command and, from the Quest 2 device, we have to allow the connection as well by confirming through the appearing pop-up window.
 ```
 OVRseen/network_traffic/traffic_collection/apk_processing $ sudo adb start-server # Then, please confirm through the pop-up window on the Quest 2 device.
 OVRseen/network_traffic/traffic_collection/apk_processing $ python3 apk_download_utility.py InstalledAPKs --apk_dir APKs
@@ -81,9 +81,9 @@ For every app's APK we repackage, we have to execute the following command (the 
 ```
 OVRseen/network_traffic/traffic_collection/apk_processing $ ./frida_automate.sh APKs/obb/ password APKs/com.beatgames.beatsaber.demo.apk # This will generate the repackaged APK as _com.beatgames.beatsaber.demo.apk
 ```
-This script will also generate a CSV called `apps-under-test.csv` (if there has not been one), and insert the package name that is under test along with information whether it was built using Unity, Unreal, or other architectures.
+This script will also generate a CSV called `apps-under-test.csv` (if there has not been one), and insert the package name that is under test along with the information whether it was built using Unity, Unreal, or other architectures.
 
-**11)** Please **disconnect your USB** now and turn on traffic collection switch on the running AntMonitor.  
+**11)** Please **disconnect your USB** now and turn on the traffic collection switch on the running AntMonitor.  
 
 **12)** Please run the app that is going to be tested; the screen will go dark and sometimes there are pop-up windows asking for permissions (please make sure that we select all options necessary to make the app launch).
 
@@ -103,4 +103,4 @@ OVRseen/network_traffic/traffic_collection/cert_validation_bypass $ ./bypass_all
 OVRseen/network_traffic/traffic_collection/cert_validation_bypass $ ./get_pcaps.sh -d pcaps
 ```
 
-**18)** We repeat from **step 10)** for the next app's APK, or **step 7)** if we need to download another set of APKs (the Quest 2 device's memory might not be enough to hold 100 apps, but this has not been tried).
+**18)** We repeat from **step 10)** for the next app's APK, or **step 7)** if we need to download another set of APKs. In our experiments, we downloaded and tested at most 15-20 apps in one testing session (we did not test more apps in one session, but the internal Quest 2 device memory may be able to hold more apps).
