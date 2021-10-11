@@ -41,7 +41,7 @@ Finally, after being set up properly, we should be able to access privacy polici
 
 ## Running the Analysis through Polisis API
 
-_Please note that, unfortunately, the Polisis authors mentioned that they had to discontinue their privacy policy analysis online service as of September 2021 due to some technical issue._
+_Please note that, unfortunately, Polisis authors mentioned that they had to discontinue their privacy policy analysis online service as of September 2021 due to some technical issue._
 
 To run this analysis, we re-use `ext/` we created when performing [OVRseen's network-to-policy consistency](https://github.com/UCI-Networking-Group/OVRseen/wiki/Network-to-Policy-Consistency) part after running all the steps.
 
@@ -62,7 +62,7 @@ OVRseen/privacy_policy/purpose_extraction $ python3 analyze_polisis.py ext/polis
 
 # Extracting Purposes
 
-**4)** To extract data collection purposes, we need to process the output from Polisis in **step 3)** above. The output (i.e., `polisis_output.zip`) is also available in `intermediate_outputs` folder of [our datasets](https://athinagroup.eng.uci.edu/projects/ovrseen/ovrseen-datasets/). Our `extract_datasets.sh` should have found and copied the right files into the right locations in OVRseen's directory structure. If this script has not been run, please move `polisis_output.zip` into `ext/` and run the following command.
+**4)** To extract data collection purposes, we need to process the output from Polisis in **step 3)** above. The output (i.e., `polisis_output.zip`) is also available in `intermediate_outputs` folder of [our datasets](https://athinagroup.eng.uci.edu/projects/ovrseen/ovrseen-datasets/). Our [`extract_datasets.sh` should have found and copied the right files into the right locations in OVRseen's directory structure](https://github.com/UCI-Networking-Group/OVRseen#our-datasets). If this script has not been run, please move `polisis_output.zip` into `ext/` and run the following command.
 ```
 OVRseen/privacy_policy/purpose_extraction/ext $ unzip polisis_output.zip
 ```
