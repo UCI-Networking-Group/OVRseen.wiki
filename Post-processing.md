@@ -20,7 +20,7 @@ OVRseen/virtualenv $ source python3_venv/bin/activate
 # Setup
 We can use OVRseen to post-process network traffic from new data collection of other VR apps. However, the following steps assume that we use [our datasets](https://athinagroup.eng.uci.edu/projects/ovrseen/ovrseen-datasets/).
 
-**1)** Please copy the PCAP files from `pcaps` (i.e., `PCAPs.zip`) in [our datasets](https://athinagroup.eng.uci.edu/projects/ovrseen/ovrseen-datasets/). Our `extract_datasets.sh` script should have found and copied the right files into the right locations in OVRseen's directory structure. If this script has not been run, please move `PCAPs.zip` into `post-processing/` and run the following commands to unzip all the PCAP files.
+**1)** Please copy the PCAP files from `pcaps` (i.e., `PCAPs.zip`) in [our datasets](https://athinagroup.eng.uci.edu/projects/ovrseen/ovrseen-datasets/). Our [`extract_datasets.sh` script should have found and copied the right files into the right locations in OVRseen's directory structure](https://github.com/UCI-Networking-Group/OVRseen#our-datasets). If this script has not been run, please move `PCAPs.zip` into `post-processing/` and run the following commands to unzip all the PCAP files.
 ```
 OVRseen/network_traffic/post-processing $ unzip PCAPs.zip
 OVRseen/network_traffic/post-processing $ cd PCAPs/Oculus-Free/; unzip "*.zip"; cd ../../
@@ -28,7 +28,7 @@ OVRseen/network_traffic/post-processing $ cd PCAPs/Oculus-Paid/; unzip "*.zip"; 
 OVRseen/network_traffic/post-processing $ cd PCAPs/SideQuest/; unzip "*.zip"; cd ../../
 ```
 
-**2)** Please also copy the CSV files that contain app information from both Oculus and SideQuest app stores (i.e., `all_150_top_apps.csv`, `oculus_store_apps.csv`, and `sidequest_store_apps.csv`). These files can be found in `list_of_apps` in [our datasets](https://athinagroup.eng.uci.edu/projects/ovrseen/ovrseen-datasets/). Our `extract_datasets.sh` script should have found and copied the right files into the right locations in OVRseen's directory structure. If this script has not been run, please move `all_150_top_apps.csv`, `oculus_store_apps.csv`, and `sidequest_store_apps.csv` into `OVRseen/post-processing/`.
+**2)** Please also copy the CSV files that contain app information from both Oculus and SideQuest app stores (i.e., `all_150_top_apps.csv`, `oculus_store_apps.csv`, and `sidequest_store_apps.csv`). These files can be found in `list_of_apps` in [our datasets](https://athinagroup.eng.uci.edu/projects/ovrseen/ovrseen-datasets/). Our [`extract_datasets.sh` script should have found and copied the right files into the right locations in OVRseen's directory structure](https://github.com/UCI-Networking-Group/OVRseen#our-datasets). If this script has not been run, please move `all_150_top_apps.csv`, `oculus_store_apps.csv`, and `sidequest_store_apps.csv` into `OVRseen/post-processing/`.
 
 **3)** OVRseen users can use the samples of blocklists we previously used:
 - [Disconnect.me Basic Tracking List](https://s3.amazonaws.com/lists.disconnect.me/simple_tracking.txt),
@@ -47,12 +47,12 @@ Further, we welcome our OVRseen users to try other blocklists as well. Please fo
 ```
 OVRseen/network_traffic/post-processing $ python3 process_pcaps.py PCAPs .
 ```
-When the script finishes, we should find the output file `all-merged-with-esld-engine-privacy-developer-party.csv` in `PCAPs/`. Nevertheless, this output CSV file only contains the statistics for the `Oculus-Paid` apps. To run OVRseen's post-processing on our entire network traffic dataset, one would need around 20GB of RAM and preferably 80-100GB of disk space, while the current VM only has 4GB of RAM and 30GB of disk space. Currently, the `extract_datasets.sh` script only copies and unzips the PCAP files for `Oculus-Paid` (please see **Table 1** in our paper). If you can provide enough RAM and disk space for post-processing the entire network traffic dataset, please uncomment these two lines in the `extract_datasets.sh` script
+When the script finishes, we should find the output file `all-merged-with-esld-engine-privacy-developer-party.csv` in `PCAPs/`. Nevertheless, this output CSV file only contains the statistics for the `Oculus-Paid` apps. To run OVRseen's post-processing on our entire network traffic dataset, one would need around 20GB of RAM and preferably 80-100GB of disk space, while the current VM only has 4GB of RAM and 30GB of disk space. Currently, the [`extract_datasets.sh` script](https://github.com/UCI-Networking-Group/OVRseen/blob/main/supplementary_code/extract_datasets.sh) only copies and unzips the PCAP files for `Oculus-Paid` (please see **Table 1** in our paper). If you can provide enough RAM and disk space for post-processing the entire network traffic dataset, please uncomment these two lines in the [`extract_datasets.sh` script](https://github.com/UCI-Networking-Group/OVRseen/blob/main/supplementary_code/extract_datasets.sh)
 ```
 #unzip "../network_traffic/post-processing/PCAPs/Oculus-Paid/*.zip" -d ../network_traffic/post-processing/PCAPs/Oculus-Paid/
 #unzip "../network_traffic/post-processing/PCAPs/SideQuest/*.zip" -d ../network_traffic/post-processing/PCAPs/SideQuest/
 ```
-and comment out the following two lines in the script.
+and comment out the following two lines in the [script](https://github.com/UCI-Networking-Group/OVRseen/blob/main/supplementary_code/extract_datasets.sh).
 ```
 rm -rf ../network_traffic/post-processing/PCAPs/Oculus-Free/
 rm -rf ../network_traffic/post-processing/PCAPs/SideQuest/
@@ -61,7 +61,7 @@ rm -rf ../network_traffic/post-processing/PCAPs/SideQuest/
 In the provided VM, we have set up and installed the necessary dependencies to run OVRseen's post-processing scripts. However, we recently found that the `tshark` and `wireshark` versions that we previously used had bugs that labeled HTTP traffic as TLS traffic. We believe the versions we have in the provided VM do not share the same bugs. This means, however, re-running OVRseen's post-processing on our entire network traffic dataset on the provided VM will present minor discrepancies. Fortunately, this issue only affected less than 5 apps. Thus, the main claims and conclusions we made in our paper remain.
 
 # Regenerating Data for Plots and Tables
-**5)** We provide a script we used to extract data and statistics from `all-merged-with-esld-engine-privacy-developer-party.csv` to create **Tables 1, 2, 3** and **Figure 2**. In this case, we also provide you with the CSV file `all-merged-with-esld-engine-privacy-developer-party.csv` that we extracted from our entire network traffic dataset. If the `extract_datasets.sh` script has been run, `all-merged-with-esld-engine-privacy-developer-party.csv` can be found in `OVRseen/network_traffic/post-processing/`. Please execute the following command to run the `create_data_for_tables_and_figures.py` script.
+**5)** We provide a script we used to extract data and statistics from `all-merged-with-esld-engine-privacy-developer-party.csv` to create **Tables 1, 2, 3** and **Figure 2**. In this case, we also provide you with the CSV file `all-merged-with-esld-engine-privacy-developer-party.csv` that we extracted from our entire network traffic dataset. If the [`extract_datasets.sh` script has been run](https://github.com/UCI-Networking-Group/OVRseen#our-datasets), `all-merged-with-esld-engine-privacy-developer-party.csv` can be found in `OVRseen/network_traffic/post-processing/`. Please execute the following command to run the `create_data_for_tables_and_figures.py` script.
 ```
 OVRseen/network_traffic/post-processing/figs_and_tables $ python3 create_data_for_tables_and_figures.py --csv_file_path ../all-merged-with-esld-engine-privacy-developer-party.csv --output_directory .
 ```
