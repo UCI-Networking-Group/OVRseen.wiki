@@ -15,7 +15,7 @@ adb: error: failed to get feature set: no devices found
 Please ignore this message and press `Ctrl+C` to abort the failed installation process.
 
 ### Post-processing
-The entire workflow of [OVRseen's post-processing](https://github.com/UCI-Networking-Group/OVRseen/wiki/Post-processing) can be run on our entire network traffic dataset (collected from 140 VR apps): this can take a few hours (with up to 20GB of RAM and around 80-100GB of disk space). With the current VM that is set up with 4GB of RAM and 30GB of disk space, one can run OVRseen's post-processing on the partial dataset. Currently, the `extract_datasets.sh` script only copies and unzips the PCAP files for `Oculus-Paid`. This should take less than one hour to run. 
+Running [OVRseen's post-processing](https://github.com/UCI-Networking-Group/OVRseen/wiki/Post-processing) on our entire network traffic dataset (collected from 140 VR apps) would require huge amount of resources: this can take, at least, a few hours (with up to 20GB of RAM and around 80-100GB of disk space). With the current VM that is set up with 4GB of RAM and 30GB of disk space, one can run OVRseen's post-processing on the partial dataset. Currently, the `extract_datasets.sh` script has been set to only copy and unzip the PCAP files for `Oculus-Paid` (please see **Table 1** in our paper). This should take less than one hour to run. 
 
 If you can provide enough RAM and disk space for post-processing the entire network traffic dataset, please uncomment these two lines in the `extract_datasets.sh` script
 ```
