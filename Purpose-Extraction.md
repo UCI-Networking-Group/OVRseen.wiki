@@ -72,7 +72,7 @@ OVRseen/privacy_policy/purpose_extraction/ext $ unzip polisis_output.zip
 OVRseen/privacy_policy/purpose_extraction $ cp -r ../network-to-policy_consistency/ext/* ./ext
 ```
 
-**6)** Then, we run the following commands to map the data flows analyzed by PoliCheck to the text segments annotated with purposes by Polisis. This process is explained in detail in **Section 4.2** in our paper.
+**6)** Then, we run the following commands to map the data flows analyzed by PoliCheck to the text segments annotated with purposes by Polisis (this may take a while). This process is explained in detail in **Section 4.2** in our paper.
 ```
 OVRseen/privacy_policy/purpose_extraction $ python3 process-polisis-analysis-json.py ext
 OVRseen/privacy_policy/purpose_extraction $ python3 extract-polisis-purpose.py ext
