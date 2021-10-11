@@ -15,9 +15,9 @@ network-to-policy consistency analysis.
 * [**Purpose extraction:**](https://github.com/UCI-Networking-Group/OVRseen/wiki/Purpose-Extraction) **(7)** we translate the sentence containing the collection statement into a text
 segment that Polisis can use to extract the data collection purpose.
 
-The individual Wiki page explains how to run each part of OVRseen in detail. Please also check out the corresponding directories in this repository: `OVRseen/network_traffic` and `OVRseen/privacy_policy`.
+The individual Wiki pages explain how to run each part of OVRseen in detail. Please also check out the corresponding directories in this repository: `OVRseen/network_traffic` and `OVRseen/privacy_policy`.
 
-Please visit the page [A Glance at OVRseen](https://github.com/UCI-Networking-Group/OVRseen/wiki/A-Glance-at-OVRseen) to quickly run and see OVRseen in action.
+Please visit the page [Try OVRseen Yourself](https://github.com/UCI-Networking-Group/OVRseen/wiki/Try-OVRseen-Yourself) to quickly run and see OVRseen in action.
 
 ## Supplementary Code
 We also release some [supplementary code](https://github.com/UCI-Networking-Group/OVRseen/wiki/Traffic-Collection#app-corpus). We wrote scripts that use [Selenium](https://selenium-python.readthedocs.io/getting-started.html) and [ChromeDriver](https://sites.google.com/a/chromium.org/chromedriver/downloads) to crawl the app stores. Please look into `OVRseen/supplementary_code` and [this Wiki page about our app corpus](https://github.com/UCI-Networking-Group/OVRseen/wiki/App-Corpus). This crawler corresponds to the description of app stores and app selection in **Section 2** in our paper.
