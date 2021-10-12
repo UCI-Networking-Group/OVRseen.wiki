@@ -67,7 +67,7 @@ OVRseen/network_traffic/post-processing/figs_and_tables $ python3 create_data_fo
 ```
 After the script finishes, we will obtain CSV files as the output in `figs_and_tables/`: 
 - `Table_1_NetworkTrafficDataSetSummary.csv` is comparable with **Table 1**.
-- `Table_2_MissingedByBlocklists.csv` is comparable with **Table 2**.
+- `Table_2_MissingedByBlocklists.csv` is comparable with **Table 2** (and **Table 7** in [our paper's extended version/technical report](https://arxiv.org/pdf/2106.05407.pdf)).
 - `Table_3_DatatypesExposed.csv` is comparable with **Table 3**.
 - `Figure_2a.csv` is comparable with **Figure 2a**.
 - `Figure_2b.csv` is comparable with **Figure 2b**.
