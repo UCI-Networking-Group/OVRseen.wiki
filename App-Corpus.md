@@ -30,4 +30,4 @@ In the case that the script generates errors and stops the crawling, we can try 
 OVRseen/supplementary_code/store_extraction $ python3 third_party_converter.py --variable_headers oculus_apps/ oculus_apps.csv
 OVRseen/supplementary_code/store_extraction $ python3 third_party_converter.py --variable_headers sidequest_apps/ sidequest_apps.csv
 ```
-Using the generated CSV files, we can update our lists of apps that were generated using the crawler script (i.e., `OVRseen/supplementary_materials/list_of_apps`). Our lists of top apps were curated based on popularity/reviews.
+Using the generated CSV files, we can update our lists of apps that were generated using the crawler script (i.e., `lists_of_apps` in [our datasets](https://athinagroup.eng.uci.edu/projects/ovrseen/ovrseen-datasets/)). Our lists of top apps were selected from the crawled lists of apps: the top apps were curated based on popularity/reviews.
