@@ -47,7 +47,7 @@ To run this analysis, we re-use `ext/` we created when performing [OVRseen's net
 
 **1)** Please run the following command to make a copy of `ext/` for purpose extraction.
 ```
-OVRseen/privacy_policy/purpose_extraction $ cp -r ../network-to-policy_consistency/ext ./ext
+OVRseen/privacy_policy/purpose_extraction $ cp -Tr ../network-to-policy_consistency/ext ./ext
 ```
 
 **2)** Please generate a list of privacy policy URLs as inputs to Polisis API. In the following command, we also assume `203.0.113.113` as the used public IP address.
