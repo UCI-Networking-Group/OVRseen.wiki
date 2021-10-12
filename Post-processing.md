@@ -43,8 +43,9 @@ OVRseen/network_traffic/post-processing $ unzip filter_lists.zip
 Further, we welcome our OVRseen users to try other blocklists as well. Please follow the formatting of the three blocklists we used and put the new blocklists inside `OVRseen/network_traffic/post-processing/filter_lists`.
 
 # Running the Post-processing Analysis
-**4)** Please run the `process_pcaps.py` script to post-process the PCAP files.
+**4)** Please run the `process_pcaps.py` script to post-process the PCAP files. When running it for more than once, please also delete the temporary outputs from the previous runs before rerunning the script.
 ```
+OVRseen/network_traffic/post-processing $ rm -r PCAPs/*.csv; rm -r PCAPs/temp_output # Delete temporary outputs before running the script
 OVRseen/network_traffic/post-processing $ python3 process_pcaps.py PCAPs .
 ```
 When the script finishes, we should find the output file `all-merged-with-esld-engine-privacy-developer-party.csv` in `PCAPs/`. Nevertheless, this output CSV file only contains the statistics for the `Oculus-Paid` apps. To run OVRseen's post-processing on our entire network traffic dataset, one would need around 20GB of RAM and preferably 80-100GB of disk space, while the current VM only has 4GB of RAM and 30GB of disk space. Currently, the [`extract_datasets.sh` script](https://github.com/UCI-Networking-Group/OVRseen/blob/main/supplementary_code/extract_datasets.sh) only copies and unzips the PCAP files for `Oculus-Paid` (please see **Table 1** in our paper). If you can provide enough RAM and disk space for post-processing the entire network traffic dataset, please uncomment these two lines in the [`extract_datasets.sh` script](https://github.com/UCI-Networking-Group/OVRseen/blob/main/supplementary_code/extract_datasets.sh)
