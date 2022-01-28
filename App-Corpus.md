@@ -1,5 +1,5 @@
 # Dependencies
-The following dependencies have been installed in the provided VM.
+The following dependencies have been installed in the [provided VM](https://github.com/UCI-Networking-Group/OVRseen#virtual-machine).
 - ChromeDriver 94.0.4606.41 (with Google Chrome 94)
 
 Please also run the following command to activate a Python virtual environment (with the right dependencies) before using OVRseen.
