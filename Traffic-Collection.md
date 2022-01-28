@@ -1,7 +1,7 @@
 This page explains OVRseen's workflow for collecting network traffic from VR apps.
 
 # Dependencies
-The following dependencies have been installed in the provided VM.
+The following dependencies have been installed in the [provided VM](https://github.com/UCI-Networking-Group/OVRseen#virtual-machine).
 - aapt v0.2-27.0.1
 - aapt 2:19
 - apksigner
@@ -57,7 +57,7 @@ $ adb connect <ip-address-from-step-4-above>:5555
 
 
 ## App Downloading
-**7)** Please run the script `apk_download_utility.py`. The following command will generate the `InstalledAPKs` that will contain the list of apps already installed on the device. The script is going to use this list (if it can find one) as a baseline to download any other app that is not on the list. After plugging in your Oculus Quest 2 device, if you are using our VM, please connect the device by selecting `Quest 2` as a connected USB device. Then, we have to start the adb server using the `sudo` command and, from the Quest 2 device, we have to allow the connection as well by confirming through the appearing pop-up window.
+**7)** Please run the script `apk_download_utility.py`. The following command will generate the `InstalledAPKs` that will contain the list of apps already installed on the device. The script is going to use this list (if it can find one) as a baseline to download any other app that is not on the list. After plugging in your Oculus Quest 2 device, if you are using [our VM](https://github.com/UCI-Networking-Group/OVRseen#virtual-machine), please connect the device by selecting `Quest 2` as a connected USB device. Then, we have to start the adb server using the `sudo` command and, from the Quest 2 device, we have to allow the connection as well by confirming through the appearing pop-up window.
 ```
 OVRseen/network_traffic/traffic_collection/apk_processing $ sudo adb start-server # Then, please confirm through the pop-up window on the Quest 2 device.
 OVRseen/network_traffic/traffic_collection/apk_processing $ python3 apk_download_utility.py InstalledAPKs --apk_dir APKs
