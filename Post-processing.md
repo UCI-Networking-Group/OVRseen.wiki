@@ -2,7 +2,7 @@ This page explains OVRseen's workflow for post-processing the network traffic co
 
 # Dependencies
 
-The following dependencies have been installed in the provided VM.
+The following dependencies have been installed in the [provided VM](https://github.com/UCI-Networking-Group/OVRseen#virtual-machine).
 - wireshark-common
 - tshark
 
