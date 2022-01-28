@@ -1,7 +1,7 @@
 OVRseen is a system/framework with many parts. Thus, it can take too much time to run the entire OVRseen's workflow, e.g., collecting network traffic from hundreds of apps may take days/weeks. Here, we provide instructions to run and demonstrate OVRseen's workflow quickly. Performing all the below steps may take only a few hours.
 
 ## Network Traffic
-The entire workflow of OVRseen's network traffic part requires a real Oculus Quest 2 device that is connected to a local machine. We have also tested the [complete traffic collection workflow](https://github.com/UCI-Networking-Group/OVRseen/wiki/Traffic-Collection) using a Quest 2 device that is connected to a local machine that is running the provided VM.
+The entire workflow of OVRseen's network traffic part requires a real Oculus Quest 2 device that is connected to a local machine. We have also tested the [complete traffic collection workflow](https://github.com/UCI-Networking-Group/OVRseen/wiki/Traffic-Collection) using a Quest 2 device that is connected to a local machine that is running the [provided VM](https://github.com/UCI-Networking-Group/OVRseen#virtual-machine).
 
 ### Traffic Collection
 When a Quest 2 device is not available, we cannot perform the entire [traffic collection flow](https://github.com/UCI-Networking-Group/OVRseen/wiki/Traffic-Collection). On the other hand, it took our team days/weeks to collect network traffic for 140 VR apps. Thus, this would be impractical for OVRseen's quick demo.
@@ -15,7 +15,7 @@ adb: error: failed to get feature set: no devices found
 Please ignore this message and press `Ctrl+C` to abort the failed installation process.
 
 ### Post-processing
-Running [OVRseen's post-processing](https://github.com/UCI-Networking-Group/OVRseen/wiki/Post-processing) on our entire network traffic dataset (collected from 140 VR apps) would require huge amount of resources: this can take, at least, a few hours (with up to 20GB of RAM and around 80-100GB of disk space). With the current VM that is set up with 4GB of RAM and 30GB of disk space, one can run OVRseen's post-processing on the partial dataset. Currently, the `extract_datasets.sh` script has been set to only copy and unzip the PCAP files for `Oculus-Paid` (please see **Table 1** in our paper). This should take less than one hour to run. 
+Running [OVRseen's post-processing](https://github.com/UCI-Networking-Group/OVRseen/wiki/Post-processing) on our entire network traffic dataset (collected from 140 VR apps) would require huge amount of resources: this can take, at least, a few hours (with up to 20GB of RAM and around 80-100GB of disk space). With the [current VM](https://github.com/UCI-Networking-Group/OVRseen#virtual-machine) that is set up with 4GB of RAM and 30GB of disk space, one can run OVRseen's post-processing on the partial dataset. Currently, the `extract_datasets.sh` script has been set to only copy and unzip the PCAP files for `Oculus-Paid` (please see **Table 1** in our paper). This should take less than one hour to run. 
 
 If you can provide enough RAM and disk space for post-processing the entire network traffic dataset, please uncomment these two lines in the `extract_datasets.sh` script
 ```
