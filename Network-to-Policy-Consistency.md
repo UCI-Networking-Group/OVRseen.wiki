@@ -1,7 +1,7 @@
 This page explains OVRseen's workflow for checking network-to-policy consistency in OVRseen.
 
 # Dependencies
-The following dependencies have been installed in the provided VM.
+The following dependencies have been installed in the [provided VM](https://github.com/UCI-Networking-Group/OVRseen#virtual-machine).
 - build-essential
 - fonts-dejavu
 - gdown 4.0.1
