@@ -24,6 +24,7 @@ We use [Frida](https://frida.re/) to bypass TLS certificate validation on Quest 
 ```
 $ adb shell "rm -rf /sdcard/anteater/*"
 ```
+Please note that there might be issues when using the Oculus Developer Hub Software to launch AntMonitor: it forces apps to launch apps in VR mode, which AntMonitor does not support.
 
 **2)** Please set up `Frida` libraries, and set up the local keystore that will be used to sign the repackaged app. Please use `password` as the password for the keystore and input arbitrary user information when prompted.
 ```
