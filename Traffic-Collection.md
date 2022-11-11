@@ -28,7 +28,8 @@ Please note that there might be issues when using the Oculus Developer Hub Softw
 
 **2)** Please set up `Frida` libraries, and set up the local keystore that will be used to sign the repackaged app. Please use `password` as the password for the keystore and input arbitrary user information when prompted.
 ```
-OVRseen/network_traffic/traffic_collection/apk_processing $ ./getlibs.sh
+OVRseen/network_traffic/traffic_collection/apk_processing $ gdown https://drive.google.com/uc?id=1xe1zuXywY3MzFdc-rxSEIIIVbFZd7GOS
+OVRseen/network_traffic/traffic_collection/apk_processing $ unzip libfrida-gadgets.zip
 OVRseen/network_traffic/traffic_collection/apk_processing $ keytool -genkey -v -keystore appmon.keystore -alias mykeyaliasname -keyalg RSA -keysize 2048 -validity 10000
 ```
 
