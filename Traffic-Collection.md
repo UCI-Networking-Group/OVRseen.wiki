@@ -104,5 +104,6 @@ OVRseen/network_traffic/traffic_collection/cert_validation_bypass $ ./bypass_all
 ```
 OVRseen/network_traffic/traffic_collection/cert_validation_bypass $ ./get_pcaps.sh -d pcaps
 ```
+**Note:** If there is an error about the path, some versions of AntMonitor use `/sdcard/anteater` and some of them use `/sdcard/antmonitor`. Please update this script accordingly if needed.
 
 **18)** We repeat from **step 10)** for the next app's APK, or **step 7)** if we need to download another set of APKs. In our experiments, we downloaded and tested at most 15-20 apps in one testing session (we did not test more apps in one session, but the internal Quest 2 device memory may be able to hold more apps).
