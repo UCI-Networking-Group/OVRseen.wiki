@@ -9,7 +9,7 @@ The following dependencies have been installed in the [provided VM](https://gith
 - gdown 4.0.1
 - zipalign
 
-For network traffic collection, we use the AntMonitor version for Android 10. 
+For network traffic collection, we use the latest AntMonitor version. 
 Please also run the following command to activate a Python virtual environment (with the right dependencies) before using OVRseen.
 ```
 OVRseen/virtualenv $ ./python3_venv.sh
@@ -20,7 +20,7 @@ OVRseen/virtualenv $ source python3_venv/bin/activate
 We use [Frida](https://frida.re/) to bypass TLS certificate validation on Quest 2 and [AntMonitor](https://github.com/UCI-Networking-Group/AntMonitor) to capture network traffic in the form of PCAP files.
 
 ## Setup
-**1)** Please download [AntMonitor's version for `Android 10`](https://github.com/UCI-Networking-Group/AntMonitor/releases/tag/ovrseen_usenix) and compile it as per the [provided instructions](https://github.com/UCI-Networking-Group/AntMonitor#2-running-the-antmonitor-app). Please install the APK file on the Quest 2 device using `adb install <AntMonitor-apk-name>.apk`. We then need to activate the traffic collection switch (can be found when clicking on **the three-horizontal bar sign** on the upper left-hand corner of the app) for the first time: we will be prompted to install AntMonitor's certificate. After accepting the certificate, we can deactivate the traffic collection switch and delete any saved PCAP files on the device's memory (i.e., in `/sdcard/anteater`) by running the following command.
+**1)** Please download the [latest AntMonitor's code](https://github.com/UCI-Networking-Group/AntMonitor) and compile it as per the [provided instructions](https://github.com/UCI-Networking-Group/AntMonitor#2-running-the-antmonitor-app). Please install the APK file on the Quest 2 device using `adb install <AntMonitor-apk-name>.apk`. We then need to activate the traffic collection switch (can be found when clicking on **the three-horizontal bar sign** on the upper left-hand corner of the app) for the first time: we will be prompted to install AntMonitor's certificate. After accepting the certificate, we can deactivate the traffic collection switch and delete any saved PCAP files on the device's memory (i.e., in `/sdcard/anteater`) by running the following command.
 ```
 $ adb shell "rm -rf /sdcard/anteater/*"
 ```
