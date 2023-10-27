@@ -34,7 +34,6 @@ OVRseen/network_traffic/traffic_collection/apk_processing $ keytool -genkey -v -
 
 **3)** Please download the [Unity library zipped file](https://ucirvine.sharepoint.com/:u:/s/athinagroup/Ee5SCK4Z-KhEsFWLxJxwTqQBWPjKjZB9_rYJg2TVbKm6rA?e=fKrQ7d), put it in the `OVRseen/network_traffic_analysis/traffic_collection/cert_validation_bypass` folder, and unzip it (into the folder `unity_so_files`). Please ensure that we have enough free space on disk because the size of the folder is going to be around 19GB unzipped. We only included all the necessary Unity files in this zipped file (the entire collection of Unity files were more than 300GB and these can be downloaded one version at a time from [Unity's archive](https://unity3d.com/get-unity/download/archive)).
 ```
-OVRseen/network_traffic/traffic_collection/cert_validation_bypass $ gdown https://drive.google.com/uc?id=1Cb1COb011VY62M6J58Udp-t0Dp6R4yIl
 OVRseen/network_traffic/traffic_collection/cert_validation_bypass $ unzip unity_so_files.zip
 ```
 This zipped file only contains Unity library files up to the time of our experiments. If one needs newer library files, they will need to download the newer versions from the [Unity's archive](https://unity3d.com/get-unity/download/archive) website and update our zipped file following the same directory structure.
