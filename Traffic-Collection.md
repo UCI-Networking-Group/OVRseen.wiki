@@ -26,7 +26,7 @@ $ adb shell "rm -rf /sdcard/anteater/*"
 ```
 Please note that there might be issues when using the Oculus Developer Hub Software to launch AntMonitor: it forces apps to launch apps in VR mode, which AntMonitor does not support.
 
-**2)** Please set up `Frida` libraries, and set up the local keystore that will be used to sign the repackaged app. Please use `password` as the password for the keystore and input arbitrary user information when prompted.
+**2)** Please set up `Frida` libraries ([download libfrida-gadgets.zip from here](https://ucirvine.sharepoint.com/:u:/r/sites/athinagroup/Shared%20Documents/Shared%20Datasets/OVRseen%20Releases/libfrida-gadgets.zip?csf=1&web=1&e=mgZLxa)?csf=1&web=1&e=mgZLxa)), and set up the local keystore that will be used to sign the repackaged app. Please use `password` as the password for the keystore and input arbitrary user information when prompted.
 ```
 OVRseen/network_traffic/traffic_collection/apk_processing $ gdown https://drive.google.com/uc?id=1xe1zuXywY3MzFdc-rxSEIIIVbFZd7GOS
 OVRseen/network_traffic/traffic_collection/apk_processing $ unzip libfrida-gadgets.zip
@@ -74,9 +74,8 @@ OVRseen/network_traffic/traffic_collection/apk_processing $ python3 apk_download
 After downloading the APKs, this script will also generate a CSV file that contains the list of downloaded APKs (i.e., named `app-list-<date-time>.csv`); it maps app names to their respective package names.
 
 ## App Experiment
-**10)** Please take an app to test from the list of downloaded APKs in **step 7)**. Then, please run the script `frida_automate.sh` to repackage and reinstall the app's APK: this script is adapted from [appmon](https://github.com/dpnishant/appmon). For example, the following command is going to run the script for Beat Saber - Demo app. We can download the sample APK for this app (i.e., `com.beatgames.beatsaber.demo.apk`) and put it inside the `APKs` folder by executing the following commands. This APK can be easily obtained by installing Beat Saber - Demo app, a free app on Oculus, and executing the command `adb pull`.
+**10)** Please take an app to test from the list of downloaded APKs in **step 7)**. Then, please run the script `frida_automate.sh` to repackage and reinstall the app's APK: this script is adapted from [appmon](https://github.com/dpnishant/appmon). For example, the following command is going to run the script for Beat Saber - Demo app. We can download the [sample APK](https://ucirvine.sharepoint.com/:u:/s/athinagroup/EULwPDg4WkdHodlg-ENOlI4B8wpfuAcCvLBCusnEkfZ8xg?e=6wsXi6) for this app (i.e., `com.beatgames.beatsaber.demo.apk`) and put it inside the `APKs` folder by executing the following commands. This APK can be easily obtained by installing Beat Saber - Demo app, a free app on Oculus, and executing the command `adb pull`.
 ```
-OVRseen/network_traffic/traffic_collection/apk_processing $ gdown https://drive.google.com/uc?id=1m4mkSLFi7sBG9_mxZz57rD8XtXwJo775
 OVRseen/network_traffic/traffic_collection/apk_processing $ mkdir -p APKs; mv com.beatgames.beatsaber.demo.apk APKs
 ```
 For every app's APK we repackage, we have to execute the following command (the following example is given for `com.beatgames.beatsaber.demo.apk`).
