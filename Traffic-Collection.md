@@ -26,14 +26,13 @@ $ adb shell "rm -rf /sdcard/anteater/*"
 ```
 Please note that there might be issues when using the Oculus Developer Hub Software to launch AntMonitor: it forces apps to launch apps in VR mode, which AntMonitor does not support.
 
-**2)** Please set up `Frida` libraries ([download libfrida-gadgets.zip from here](https://ucirvine.sharepoint.com/:u:/r/sites/athinagroup/Shared%20Documents/Shared%20Datasets/OVRseen%20Releases/libfrida-gadgets.zip?csf=1&web=1&e=mgZLxa)?csf=1&web=1&e=mgZLxa)), and set up the local keystore that will be used to sign the repackaged app. Please use `password` as the password for the keystore and input arbitrary user information when prompted.
+**2)** Please set up `Frida` libraries ([download libfrida-gadgets.zip from here](https://ucirvine.sharepoint.com/:u:/s/athinagroup/EfLqJR5yzTlAsKLTbqUhhVEB0Pv3Tdimkrx-8341xjh9bw?e=rnEoa4)), and set up the local keystore that will be used to sign the repackaged app. Please use `password` as the password for the keystore and input arbitrary user information when prompted.
 ```
-OVRseen/network_traffic/traffic_collection/apk_processing $ gdown https://drive.google.com/uc?id=1xe1zuXywY3MzFdc-rxSEIIIVbFZd7GOS
 OVRseen/network_traffic/traffic_collection/apk_processing $ unzip libfrida-gadgets.zip
 OVRseen/network_traffic/traffic_collection/apk_processing $ keytool -genkey -v -keystore appmon.keystore -alias mykeyaliasname -keyalg RSA -keysize 2048 -validity 10000
 ```
 
-**3)** Please download the Unity library zipped file, put it in the `OVRseen/network_traffic_analysis/traffic_collection/cert_validation_bypass` folder, and unzip it (into the folder `unity_so_files`). Please ensure that we have enough free space on disk because the size of the folder is going to be around 19GB unzipped. We only included all the necessary Unity files in this zipped file (the entire collection of Unity files were more than 300GB and these can be downloaded one version at a time from [Unity's archive](https://unity3d.com/get-unity/download/archive)).
+**3)** Please download the [Unity library zipped file](https://ucirvine.sharepoint.com/:u:/s/athinagroup/Ee5SCK4Z-KhEsFWLxJxwTqQBWPjKjZB9_rYJg2TVbKm6rA?e=fKrQ7d), put it in the `OVRseen/network_traffic_analysis/traffic_collection/cert_validation_bypass` folder, and unzip it (into the folder `unity_so_files`). Please ensure that we have enough free space on disk because the size of the folder is going to be around 19GB unzipped. We only included all the necessary Unity files in this zipped file (the entire collection of Unity files were more than 300GB and these can be downloaded one version at a time from [Unity's archive](https://unity3d.com/get-unity/download/archive)).
 ```
 OVRseen/network_traffic/traffic_collection/cert_validation_bypass $ gdown https://drive.google.com/uc?id=1Cb1COb011VY62M6J58Udp-t0Dp6R4yIl
 OVRseen/network_traffic/traffic_collection/cert_validation_bypass $ unzip unity_so_files.zip
