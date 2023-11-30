@@ -36,7 +36,7 @@ OVRseen/network_traffic/traffic_collection/apk_processing $ keytool -genkey -v -
 ```
 OVRseen/network_traffic/traffic_collection/cert_validation_bypass $ unzip unity_so_files.zip
 ```
-This zipped file only contains Unity library files up to the time of our experiments. If one needs newer library files, they will need to download the newer versions from the [Unity's archive](https://unity3d.com/get-unity/download/archive) website and update our zipped file following the same directory structure.
+This zipped file only contains Unity library files up to the time of our experiments. If one needs newer library files, they will need to download the newer versions from the [Unity's archive](https://unity3d.com/get-unity/download/archive) website and update our zipped file following the same directory structure. Please find more details in [this Github issue](https://github.com/UCI-Networking-Group/OVRseen/issues/3) as well.
 
 ## Wireless Testing
 We can use the USB-C cable to do the testing. However, if we want to perform a wireless testing, we need to perform the following steps first.
